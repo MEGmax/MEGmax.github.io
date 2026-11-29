@@ -2,44 +2,27 @@
  * Single source of truth for colour.
  *
  * - `vite.config.ts` injects these values into index.html as CSS custom
- *   properties (`--c-cyan`, `--c-cyan-rgb`, ...) at build time, so the first
+ *   properties (`--c-ink`, `--c-ink-rgb`, ...) at build time, so the first
  *   paint is styled before any JavaScript runs.
  * - The WebGL scene imports the same values as shader uniforms.
+ *
+ * The UI is deliberately near-monochrome (ink on a blue-slate night). Colour
+ * lives in the hero's signal field, whose ramp is a viridis-style
+ * low → mid → high scale, the same family as the path-loss maps from the
+ * capstone project.
  */
 export const palette = {
-  base: '#04050c', // deep-space near-black
-  night: '#0b0d22', // indigo haze
-  ink: '#f3f5ff', // primary text
-  inkMuted: '#b4bad4', // secondary text (AA on base and on glass)
-  cyan: '#38e1ff',
-  violet: '#8a63ff',
-  magenta: '#ff4fd1',
+  bg: '#0b1120', // blue-slate night: page background
+  night: '#111b34', // lifted haze inside the field
+  surface: '#141d31', // nav, image frames
+  border: '#2a3550', // quiet dividers only (decorative, not a component edge)
+  ink: '#e8edf5', // primary text (16:1 on bg)
+  muted: '#a2adc0', // secondary text (8.3:1 on bg, 7.4:1 on surface)
+  accent: '#6fd6b8', // focus rings, link underlines, "now" marker (10.7:1 on bg)
+  fieldLow: '#1e3170', // signal ramp: weak
+  fieldMid: '#1f9e8a', // signal ramp: medium
+  fieldHigh: '#d4df5c', // signal ramp: strong
 } as const;
-
-/**
- * Each section has a "mood": how the background and particles behave while it
- * is on screen. The scene blends between neighbouring moods as you scroll.
- * `shift` rotates along the cyclic cyan → violet → magenta ramp.
- */
-export interface Mood {
-  id: string;
-  shift: number;
-  intensity: number;
-  speed: number;
-  warp: number;
-  particles: number;
-  blobs: number;
-}
-
-export const moods: Mood[] = [
-  { id: 'intro', shift: 0.0, intensity: 1.0, speed: 1.0, warp: 4.0, particles: 1.0, blobs: 1.0 },
-  { id: 'about', shift: 0.12, intensity: 0.8, speed: 0.75, warp: 3.6, particles: 0.75, blobs: 0.6 },
-  { id: 'experience', shift: 0.95, intensity: 0.7, speed: 0.65, warp: 3.2, particles: 0.6, blobs: 0.45 },
-  { id: 'projects', shift: 0.3, intensity: 0.9, speed: 0.9, warp: 4.4, particles: 0.85, blobs: 0.8 },
-  { id: 'skills', shift: 0.45, intensity: 0.75, speed: 0.7, warp: 3.8, particles: 0.7, blobs: 0.5 },
-  { id: 'education', shift: 0.2, intensity: 0.65, speed: 0.55, warp: 3.0, particles: 0.55, blobs: 0.4 },
-  { id: 'contact', shift: 0.1, intensity: 0.45, speed: 0.22, warp: 2.4, particles: 0.3, blobs: 0.25 },
-];
 
 export function hexToRgb(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
@@ -59,6 +42,5 @@ export function cssVariables(): string {
     const [r, g, b] = hexToRgb(hex);
     return `--c-${kebab(key)}:${hex};--c-${kebab(key)}-rgb:${r} ${g} ${b};`;
   });
-  const accent = `linear-gradient(90deg,${palette.cyan},${palette.violet} 50%,${palette.magenta})`;
-  return `:root{${vars.join('')}--grad-accent:${accent};}`;
+  return `:root{${vars.join('')}}`;
 }

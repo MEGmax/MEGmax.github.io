@@ -17,7 +17,7 @@ export default defineConfig({
       transformIndexHtml(html) {
         return html
           .replace('<!-- palette -->', `<style id="palette">${cssVariables()}</style>`)
-          .replaceAll('%PALETTE_BASE%', palette.base);
+          .replaceAll('%PALETTE_BASE%', palette.bg);
       },
     },
   ],

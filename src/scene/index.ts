@@ -13,7 +13,7 @@ import {
   WebGLRenderTarget,
   WebGLRenderer,
 } from 'three';
-import { hexToVec3, moods, palette, type Mood } from '../palette';
+import { hexToVec3, palette } from '../palette';
 import { ParticleField } from './particles';
 import { AdaptiveQuality, type QualityLevel } from './quality';
 import { sampleNameHalo } from './nameTargets';
@@ -24,8 +24,7 @@ import compositeFrag from './glsl/composite.frag?raw';
 export interface SceneOptions {
   canvas: HTMLCanvasElement;
   nameEl: HTMLElement | null;
-  heroEl: HTMLElement | null;
-  sectionEls: HTMLElement[];
+  heroEl: HTMLElement;
   reduceMotion: MediaQueryList;
   debug?: boolean;
 }
@@ -33,25 +32,27 @@ export interface SceneOptions {
 interface Tier {
   name: 'desktop' | 'mobile';
   sim: number; // particle texture size (count = sim²)
-  blobs: number;
   octaves: number;
+  warp: number;
   pointSize: number;
   gatherFraction: number;
+  cursor: boolean;
   levels: QualityLevel[];
 }
 
 function pickTier(): Tier {
   const dpr = window.devicePixelRatio || 1;
   const coarse = matchMedia('(pointer: coarse)').matches;
-  const small = innerWidth < 760 || Math.min(innerWidth, innerHeight) < 560;
+  const small = innerWidth < 768 || Math.min(innerWidth, innerHeight) < 560;
   if (coarse || small) {
     return {
       name: 'mobile',
-      sim: 64, // 4,096 particles
-      blobs: 2,
+      sim: 56, // 3,136 particles
       octaves: 3,
-      pointSize: 2.1,
+      warp: 3.4,
+      pointSize: 2.2,
       gatherFraction: 0.6,
+      cursor: false, // touches are scrolls, not play
       levels: [
         { dpr: Math.min(dpr, 1.5), bgScale: 0.3, particles: 1 },
         { dpr: Math.min(dpr, 1.25), bgScale: 0.25, particles: 0.7 },
@@ -63,10 +64,11 @@ function pickTier(): Tier {
   return {
     name: 'desktop',
     sim: lowCores ? 96 : 128, // 9,216 or 16,384 particles
-    blobs: 4,
     octaves: 5,
+    warp: 3.8,
     pointSize: 2.0,
     gatherFraction: 0.5,
+    cursor: true,
     levels: [
       { dpr: Math.min(dpr, 2), bgScale: 0.5, particles: 1 },
       { dpr: Math.min(dpr, 1.5), bgScale: 0.42, particles: 0.75 },
@@ -76,28 +78,7 @@ function pickTier(): Tier {
   };
 }
 
-type MoodState = Omit<Mood, 'id'>;
-const MOOD_KEYS = ['shift', 'intensity', 'speed', 'warp', 'particles', 'blobs'] as const;
-const moodState = ({ id: _id, ...rest }: Mood): MoodState => ({ ...rest });
-
-function mixMood(out: MoodState, a: MoodState, b: MoodState, t: number): void {
-  for (const k of MOOD_KEYS) {
-    if (k === 'shift') {
-      let d = b.shift - a.shift;
-      d -= Math.round(d); // shortest way round the cyclic ramp
-      out.shift = a.shift + d * t;
-    } else {
-      out[k] = a[k] + (b[k] - a[k]) * t;
-    }
-  }
-}
-
 const vec3 = (hex: string) => new Vector3(...hexToVec3(hex));
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = clamp01((x - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 const QUAD_VERT = /* glsl */ `
@@ -107,9 +88,14 @@ void main() {
   gl_Position = vec4(position.xy, 0.0, 1.0);
 }`;
 
+/**
+ * The hero's signal field. It only renders while the hero is on screen and the
+ * tab is visible; sections below the hero are opaque, so nothing is lost.
+ */
 export function startScene(o: SceneOptions) {
   const root = document.documentElement;
   const tier = pickTier();
+  root.dataset.scene = 'webgl'; // shows the canvas, so it can be measured
 
   const renderer = new WebGLRenderer({
     canvas: o.canvas,
@@ -125,11 +111,11 @@ export function startScene(o: SceneOptions) {
 
   // ---- Shared uniforms (colours from src/palette.ts) -----------------------
   const colors = {
-    uBase: { value: vec3(palette.base) },
+    uBase: { value: vec3(palette.bg) },
     uNight: { value: vec3(palette.night) },
-    uA: { value: vec3(palette.cyan) },
-    uB: { value: vec3(palette.violet) },
-    uC: { value: vec3(palette.magenta) },
+    uA: { value: vec3(palette.fieldLow) },
+    uB: { value: vec3(palette.fieldMid) },
+    uC: { value: vec3(palette.fieldHigh) },
   };
 
   const tri = new BufferGeometry();
@@ -148,10 +134,8 @@ export function startScene(o: SceneOptions) {
     uTime: { value: 0 },
     uAspect: { value: 1 },
     uScroll: { value: 0 },
-    uShift: { value: 0 },
     uIntensity: { value: 1 },
-    uWarp: { value: 4 },
-    uBlobs: { value: 1 },
+    uWarp: { value: tier.warp },
     uScrim: { value: new Vector4(0, 2, 1, 1) },
     ...colors,
   };
@@ -160,7 +144,7 @@ export function startScene(o: SceneOptions) {
       vertexShader: QUAD_VERT,
       fragmentShader: noise + backgroundFrag,
       uniforms: bgUniforms,
-      defines: { OCTAVES: tier.octaves, BLOBS: tier.blobs },
+      defines: { OCTAVES: tier.octaves },
       depthTest: false,
       depthWrite: false,
     }),
@@ -192,11 +176,7 @@ export function startScene(o: SceneOptions) {
   let cssW = 1;
   let cssH = 1;
   let aspect = 1;
-  let sectionTops: number[] = [];
   let scrimRect = { cx: 0, top: 0, w: 0, h: 0 }; // hero text block, document coords
-  const sectionMoods = o.sectionEls.map((el) => moodState(moods.find((m) => m.id === el.id) ?? moods[0]));
-  const mood = moodState(moods[0]);
-  const moodTarget = moodState(moods[0]);
   let simTime = 0;
   let clock = 0;
   let lastScrollY = scrollY;
@@ -206,7 +186,8 @@ export function startScene(o: SceneOptions) {
   let gatherStart = -1;
   let leftHero = false;
   let targetsReady = false;
-  let staticMode = o.reduceMotion.matches;
+  let reduced = o.reduceMotion.matches;
+  let heroVisible = o.heroEl.getBoundingClientRect().bottom > 0;
   let running = false;
   let ready = false;
   let lost = false;
@@ -217,12 +198,11 @@ export function startScene(o: SceneOptions) {
     cssW = o.canvas.clientWidth || innerWidth;
     cssH = o.canvas.clientHeight || innerHeight;
     aspect = cssW / cssH;
-    sectionTops = o.sectionEls.map((el) => el.getBoundingClientRect().top + scrollY);
-    const inner = o.heroEl?.querySelector<HTMLElement>('.hero-inner');
+    const inner = o.heroEl.querySelector<HTMLElement>('.hero-inner');
     if (inner) {
       // offsetTop/offsetHeight ignore the CSS entrance transform
       const r = inner.getBoundingClientRect();
-      scrimRect = { cx: r.left + r.width / 2, top: inner.offsetTop + (o.heroEl?.offsetTop ?? 0), w: r.width, h: inner.offsetHeight };
+      scrimRect = { cx: r.left + r.width / 2, top: inner.offsetTop + o.heroEl.offsetTop, w: r.width, h: inner.offsetHeight };
     }
   }
 
@@ -245,17 +225,6 @@ export function startScene(o: SceneOptions) {
     particles?.setDpr(lv.dpr);
     particles?.setDrawFraction(lv.particles);
     root.dataset.quality = String(quality.level);
-  }
-
-  function updateMoodTarget() {
-    if (!sectionTops.length) return;
-    const mid = scrollY + innerHeight * 0.5;
-    let i = 0;
-    while (i < sectionTops.length - 1 && mid >= sectionTops[i + 1]) i++;
-    const top = sectionTops[i];
-    const end = sectionTops[i + 1] ?? top + o.sectionEls[i].offsetHeight;
-    const t = smoothstep(0.6, 1.0, (mid - top) / Math.max(1, end - top));
-    mixMood(moodTarget, sectionMoods[i], sectionMoods[Math.min(i + 1, sectionMoods.length - 1)], t);
   }
 
   // ---- Gather: particles trace the name, then let go ---------------------
@@ -295,10 +264,7 @@ export function startScene(o: SceneOptions) {
   }
 
   function ensureParticles() {
-    if (particles) {
-      if (!particles.points.parent) particleScene.add(particles.points);
-      return;
-    }
+    if (particles) return;
     try {
       particles = new ParticleField(renderer, tier.sim, aspect, tier.pointSize, colors);
       particleScene.add(particles.points);
@@ -306,31 +272,30 @@ export function startScene(o: SceneOptions) {
       particles.setDrawFraction(quality.current.particles);
       scheduleTargets();
     } catch {
-      particles = null; // background still runs without particles
+      particles = null; // the field still runs without particles
     }
   }
 
-  // ---- Input ------------------------------------------------------------
-  const onPointer = (e: PointerEvent) => {
-    const x = ((e.clientX / cssW) * 2 - 1) * aspect;
-    const y = 1 - (e.clientY / cssH) * 2;
-    if (clock - pointer.lastMove < 0.25) {
-      pointer.dx += x - pointer.x;
-      pointer.dy += y - pointer.y;
-    }
-    pointer.x = x;
-    pointer.y = y;
-    pointer.lastMove = clock;
-  };
-  addEventListener('pointermove', onPointer, { passive: true });
-  addEventListener('pointerdown', onPointer, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => (pointer.lastMove = -10));
+  // ---- Input (desktop only) ---------------------------------------------
+  if (tier.cursor) {
+    const onPointer = (e: PointerEvent) => {
+      const x = ((e.clientX / cssW) * 2 - 1) * aspect;
+      const y = 1 - (e.clientY / cssH) * 2;
+      if (clock - pointer.lastMove < 0.25) {
+        pointer.dx += x - pointer.x;
+        pointer.dy += y - pointer.y;
+      }
+      pointer.x = x;
+      pointer.y = y;
+      pointer.lastMove = clock;
+    };
+    addEventListener('pointermove', onPointer, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => (pointer.lastMove = -10));
+  }
 
   // ---- Frame ------------------------------------------------------------
   function step(dt: number) {
-    updateMoodTarget();
-    mixMood(mood, mood, moodTarget, 1 - Math.exp(-dt * 2.5));
-    simTime += dt * mood.speed;
+    simTime += dt;
 
     const sy = scrollY;
     const rawVel = (sy - lastScrollY) / Math.max(dt, 1e-3);
@@ -340,18 +305,14 @@ export function startScene(o: SceneOptions) {
     bgUniforms.uTime.value = simTime;
     bgUniforms.uScroll.value = sy / cssH;
     updateScrim(sy);
-    bgUniforms.uShift.value = mood.shift;
-    bgUniforms.uIntensity.value = mood.intensity;
-    bgUniforms.uWarp.value = mood.warp;
-    bgUniforms.uBlobs.value = mood.blobs;
     compUniforms.uTime.value = clock;
 
     if (!particles) return;
-    const heroH = o.heroEl?.offsetHeight ?? cssH;
+    const heroH = o.heroEl.offsetHeight || cssH;
     if (sy > heroH * 0.9) leftHero = true;
     else if (leftHero && sy < heroH * 0.2 && clock - gatherStart > 7) {
       leftHero = false;
-      gatherStart = clock + 0.3;
+      gatherStart = clock + 0.3; // coming back to the top replays the gather
     }
 
     const k = 1 - Math.exp(-dt * 8);
@@ -365,7 +326,7 @@ export function startScene(o: SceneOptions) {
     particles.update({
       dt,
       time: simTime,
-      flow: 0.55 + 0.45 * mood.speed,
+      flow: 1,
       scrollWorld: (sy / cssH) * 2,
       scrollVel: (scrollVel / cssH) * 2,
       gather: gatherAt(clock),
@@ -374,17 +335,16 @@ export function startScene(o: SceneOptions) {
       pointerVX: Math.max(-4, Math.min(4, pointer.vx)),
       pointerVY: Math.max(-4, Math.min(4, pointer.vy)),
       pointerActive: pointer.active,
-      alpha: mood.particles * particleFade,
-      shift: mood.shift,
+      alpha: particleFade,
     });
   }
 
-  function render(withParticles: boolean) {
+  function render() {
     renderer.setRenderTarget(rtBg);
     renderer.render(bgScene, quadCam);
     renderer.setRenderTarget(null);
     renderer.render(compScene, quadCam);
-    if (withParticles && particles?.points.parent) renderer.render(particleScene, particleCam);
+    if (particles) renderer.render(particleScene, particleCam);
     if (!ready) {
       ready = true;
       o.canvas.classList.add('is-ready');
@@ -399,11 +359,11 @@ export function startScene(o: SceneOptions) {
     clock += dt;
     quality.tick(now, frameMs);
     step(dt);
-    render(true);
+    render();
   }
 
   function start() {
-    if (running || staticMode || lost || document.hidden) return;
+    if (running || reduced || lost || document.hidden || !heroVisible) return;
     running = true;
     last = 0;
     quality.hold(performance.now(), ready ? 1000 : 2500);
@@ -414,51 +374,20 @@ export function startScene(o: SceneOptions) {
     cancelAnimationFrame(raf);
   }
 
-  // Reduced motion: one still frame of the gradient, no particles. It is
-  // re-rendered (not animated) when the section changes or the window resizes.
-  function renderStatic() {
-    if (lost) return;
-    updateMoodTarget();
-    Object.assign(mood, moodTarget);
-    bgUniforms.uTime.value = 36;
-    bgUniforms.uScroll.value = 0;
-    updateScrim(scrollY);
-    bgUniforms.uShift.value = mood.shift;
-    bgUniforms.uIntensity.value = mood.intensity;
-    bgUniforms.uWarp.value = mood.warp;
-    bgUniforms.uBlobs.value = mood.blobs * 0.6;
-    compUniforms.uTime.value = 0;
-    render(false);
-  }
-  let staticTimer = 0;
-  addEventListener(
-    'scroll',
-    () => {
-      if (!staticMode) return;
-      clearTimeout(staticTimer);
-      staticTimer = window.setTimeout(renderStatic, 120);
-    },
-    { passive: true },
-  );
-
-  function setMotion(on: boolean) {
-    staticMode = !on;
-    if (staticMode) {
-      stop();
-      if (particles) particleScene.remove(particles.points);
-      root.dataset.scene = 'static';
-      renderStatic();
-    } else {
-      ensureParticles();
-      root.dataset.scene = 'webgl';
+  // Reduced motion switched on mid-visit: stop and hand back to the static image.
+  o.reduceMotion.addEventListener('change', (e) => {
+    reduced = e.matches;
+    root.dataset.scene = reduced ? 'static' : 'webgl';
+    if (reduced) stop();
+    else {
+      onResize();
       start();
     }
-  }
-  o.reduceMotion.addEventListener('change', (e) => setMotion(!e.matches));
+  });
 
   // ---- Lifecycle --------------------------------------------------------
   let resizeQueued = false;
-  const onResize = () => {
+  function onResize() {
     if (resizeQueued) return;
     resizeQueued = true;
     requestAnimationFrame(() => {
@@ -471,12 +400,17 @@ export function startScene(o: SceneOptions) {
       particleCam.updateProjectionMatrix();
       particles?.setAspect(aspect);
       applyQuality();
-      if (staticMode) renderStatic();
       if (cssW !== prevW || !targetsReady) scheduleTargets();
     });
-  };
+  }
   addEventListener('resize', onResize);
-  new ResizeObserver(onResize).observe(document.body);
+  new ResizeObserver(onResize).observe(o.heroEl);
+
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    if (heroVisible) start();
+    else stop();
+  }).observe(o.heroEl);
 
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
 
@@ -496,7 +430,9 @@ export function startScene(o: SceneOptions) {
   particleCam.right = aspect;
   particleCam.updateProjectionMatrix();
   applyQuality();
-  setMotion(!staticMode);
+  if (reduced) root.dataset.scene = 'static';
+  ensureParticles();
+  start();
 
   function attachDebug() {
     const el = document.createElement('div');
@@ -510,9 +446,9 @@ export function startScene(o: SceneOptions) {
       const lv = quality.current;
       const drawn = particles ? Math.floor(particles.count * lv.particles) : 0;
       el.textContent =
-        `${tier.name} · level ${quality.level} · ${quality.fps.toFixed(0)} fps\n` +
+        `${tier.name} · level ${quality.level} · ${quality.fps.toFixed(0)} fps · ${running ? 'running' : 'paused'}\n` +
         `dpr ${lv.dpr} · bg ${lv.bgScale} · ${drawn.toLocaleString()} particles\n` +
-        `mood ${mood.shift.toFixed(2)}/${mood.intensity.toFixed(2)} · ${gpu.slice(0, 48)}`;
+        `${gpu.slice(0, 48)}`;
     }, 500);
   }
 

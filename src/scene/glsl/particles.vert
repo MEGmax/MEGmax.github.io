@@ -3,7 +3,6 @@ uniform sampler2D tVel;
 uniform sampler2D tTarget;
 uniform float uSize;
 uniform float uDpr;
-uniform float uShift;
 uniform float uAlpha;
 uniform float uGather;
 uniform vec3 uA;
@@ -34,9 +33,10 @@ void main() {
   gl_PointSize = size * uDpr;
 
   float speed = length(V.xy);
-  vec3 flowCol = ramp(uShift + rnd * 0.55 + p.y * 0.06 + p.x * 0.04, uA, uB, uC);
-  // While gathered, colour sweeps cyan -> violet -> magenta across the name.
-  vec3 haloCol = ramp(uShift + p.x * 0.22 + 0.02 * rnd, uA, uB, uC);
+  // Free particles span the whole ramp; the weak end reads as depth.
+  vec3 flowCol = ramp(0.25 + rnd * 0.75 + p.y * 0.05, uA, uB, uC);
+  // While gathered, colour sweeps weak -> strong across the name.
+  vec3 haloCol = ramp(0.55 + p.x * 0.22 + 0.04 * rnd, uA, uB, uC);
   vColor = mix(mix(flowCol, vec3(1.0), 0.12), mix(haloCol, vec3(1.0), 0.18), g);
 
   float a = uAlpha * (0.28 + 0.62 * depth) * (0.75 + min(speed * 2.5, 0.75));
