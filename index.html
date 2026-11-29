@@ -22,7 +22,7 @@
     <meta property="og:description" content="Software Engineer | UofT CompE '26 · Toronto, Canada" />
     <meta property="og:url" content="https://megmax.github.io/" />
     <meta property="og:site_name" content="Matthew Grech" />
-    <meta property="og:image" content="https://megmax.github.io/assets/img/og-preview.png" />
+    <meta property="og:image" content="https://megmax.github.io/assets/img/og-preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Preview of Matthew Grech's personal website" />
@@ -30,7 +30,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Matthew Grech | Software Engineer" />
     <meta name="twitter:description" content="Software Engineer | UofT CompE '26 · Toronto, Canada" />
-    <meta name="twitter:image" content="https://megmax.github.io/assets/img/og-preview.png" />
+    <meta name="twitter:image" content="https://megmax.github.io/assets/img/og-preview.jpg" />
     <meta name="twitter:image:alt" content="Preview of Matthew Grech's personal website" />
 
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-icon-180x180.png" />
@@ -45,8 +45,8 @@
     <meta name="color-scheme" content="dark" />
     <meta name="robots" content="index, follow" />
 
-    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin />
     <!-- palette -->
     <script>
       document.documentElement.classList.replace('no-js', 'js');
@@ -58,536 +58,293 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Background: CSS gradient first (no-WebGL / reduced-motion fallback), WebGL canvas fades in on top. -->
+    <!-- Hero background: a still of the signal field paints first (and stays for reduced motion,
+         no WebGL or low-power devices); the WebGL canvas fades in over it. -->
     <div class="bg-fallback" aria-hidden="true"></div>
     <canvas id="scene" class="scene" aria-hidden="true"></canvas>
 
     <header class="nav" data-nav>
-      <nav class="nav-pill glass" aria-label="Primary">
-        <a class="nav-brand" href="#intro" aria-label="Matthew Grech, back to top"
-          ><img src="/assets/img/avatar.jpg" alt="" width="38" height="38"
-        /></a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-          <span class="nav-toggle-label">Menu</span>
-          <span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i></span>
-        </button>
-        <ul class="nav-links" id="nav-menu">
-          <li><a href="#about">About</a></li>
+      <a class="nav-handle" href="#intro">MEGmax<span class="visually-hidden">, back to top</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li class="nav-links-resume">
-            <!-- TODO: add your own Google Drive copy of the resume here if you want one
-                 (the old Drive link pointed at the template author's resume and was removed). -->
-            <a
-              class="nav-resume"
-              href="/assets/resume/Matthew_Grech_Resume.pdf"
-              target="_blank"
-              rel="noopener"
-              aria-label="Open Matthew's resume (PDF) in a new tab"
-              >Resume</a
-            >
-          </li>
+          <li><a href="#about">About</a></li>
+          <li><a class="nav-email" href="mailto:matthew.grech21@gmail.com">Email</a></li>
         </ul>
-        <span class="nav-progress" aria-hidden="true"></span>
       </nav>
     </header>
 
     <main id="main" tabindex="-1">
       <section id="intro" class="hero" tabindex="-1" aria-labelledby="hero-name">
         <div class="hero-inner">
-          <p class="hero-kicker">Hi, I'm</p>
           <h1 id="hero-name" class="hero-name">Matthew Grech</h1>
-          <p class="hero-role">Software Engineer <span class="hero-sep">|</span> UofT CompE &rsquo;26</p>
+          <p class="hero-role"><span>Software Engineer</span> <span class="hero-sep" aria-hidden="true">|</span> <span>UofT CompE &rsquo;26</span></p>
+          <p class="hero-line">
+            Building is really fast now. I like taking an idea from a rough sketch to something people actually use,
+            quickly.
+          </p>
           <div class="hero-actions">
-            <a
-              class="btn btn-glass"
-              href="https://www.linkedin.com/in/mattgrech0"
-              target="_blank"
-              rel="noopener"
-              aria-label="Matthew Grech on LinkedIn"
-            >
-              <svg class="icon" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
-                <path
-                  fill="currentColor"
-                  d="M116 3H12a8.91 8.91 0 00-9 8.8v104.42a8.91 8.91 0 009 8.78h104a8.93 8.93 0 009-8.81V11.77A8.93 8.93 0 00116 3zM39.17 107H21.06V48.73h18.11zm-9-66.21a10.5 10.5 0 1110.49-10.5 10.5 10.5 0 01-10.54 10.48zM107 107H88.89V78.65c0-6.75-.12-15.44-9.41-15.44s-10.87 7.36-10.87 15V107H50.53V48.73h17.36v8h.24c2.42-4.58 8.32-9.41 17.13-9.41C103.6 47.28 107 59.35 107 75z"
-                />
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-            <a
-              class="btn btn-glass"
-              href="https://github.com/MEGmax"
-              target="_blank"
-              rel="noopener"
-              aria-label="Matthew Grech on GitHub"
-            >
-              <svg class="icon" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
-                <path
-                  fill="currentColor"
-                  fill-rule="evenodd"
-                  d="M64 5.103c-33.347 0-60.388 27.035-60.388 60.388 0 26.682 17.303 49.317 41.297 57.303 3.017.56 4.125-1.31 4.125-2.905 0-1.44-.056-6.197-.082-11.243-16.8 3.653-20.345-7.125-20.345-7.125-2.747-6.98-6.705-8.836-6.705-8.836-5.48-3.748.413-3.67.413-3.67 6.063.425 9.257 6.223 9.257 6.223 5.386 9.23 14.127 6.562 17.573 5.02.542-3.903 2.107-6.568 3.834-8.076-13.413-1.525-27.514-6.704-27.514-29.843 0-6.593 2.36-11.98 6.223-16.21-.628-1.52-2.695-7.662.584-15.98 0 0 5.07-1.623 16.61 6.19C53.7 35 58.867 34.327 64 34.304c5.13.023 10.3.694 15.127 2.033 11.526-7.813 16.59-6.19 16.59-6.19 3.287 8.317 1.22 14.46.593 15.98 3.872 4.23 6.215 9.617 6.215 16.21 0 23.194-14.127 28.3-27.574 29.796 2.167 1.874 4.097 5.55 4.097 11.183 0 8.08-.07 14.583-.07 16.572 0 1.607 1.088 3.49 4.148 2.897 23.98-7.994 41.263-30.622 41.263-57.294C124.388 32.14 97.35 5.104 64 5.104z"
-                />
-              </svg>
-              <span>GitHub</span>
-            </a>
+            <a class="btn btn-primary" href="#work">See my work</a>
+            <a class="btn btn-secondary" href="mailto:matthew.grech21@gmail.com">Email me</a>
           </div>
+          <ul class="hero-links">
+            <li><a href="https://github.com/MEGmax" target="_blank" rel="noopener">GitHub @MEGmax</a></li>
+            <li><a href="https://www.linkedin.com/in/mattgrech0" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
         </div>
-        <a class="scroll-cue" href="#about">
-          <span class="scroll-cue-label">Scroll</span>
-          <span class="scroll-cue-line" aria-hidden="true"></span>
-        </a>
       </section>
 
-      <!-- ================================================================ About -->
-      <section id="about" class="section" tabindex="-1" aria-labelledby="about-title">
+      <!-- ================================================================ Work -->
+      <section id="work" class="section" tabindex="-1" aria-labelledby="work-title">
         <div class="container">
-          <header class="section-head">
-            <p class="section-index">01</p>
-            <h2 id="about-title">About</h2>
-          </header>
-          <div class="about-grid">
-            <div class="about-copy">
-              <p class="lead">
-                I&rsquo;m a Software Engineer and Computer Engineering student at the University of Toronto
-                (BASc&nbsp;2026), based in Toronto, Canada.
+          <h2 id="work-title">Selected work</h2>
+
+          <article class="feature">
+            <picture class="feature-media">
+              <source type="image/avif" srcset="/assets/img/project-capstone-500.avif" />
+              <source type="image/webp" srcset="/assets/img/project-capstone-500.webp" />
+              <img
+                src="/assets/img/project-capstone.jpg"
+                alt="Path-loss map predicted by the model for a simulated city block, transmitter at the centre"
+                loading="lazy"
+                decoding="async"
+                width="500"
+                height="500"
+              />
+            </picture>
+            <div class="feature-body">
+              <p class="eyebrow">Capstone · 2025&ndash;26 · team of four</p>
+              <h3>Real-time radio coverage prediction</h3>
+              <p class="feature-lede">
+                Before putting up a wireless transmitter, you need to know where its signal will reach. Simulating that
+                the usual way takes more than 30 minutes per map. Our team of four built a model that predicts the same
+                map in about 75 milliseconds.
               </p>
-              <p>
-                My work spans full-stack web development, DevOps pipelines, and deep learning. I enjoy building
-                scalable applications, solving complex algorithmic challenges, and collaborating in teams to deliver
-                impactful solutions.
+              <ul>
+                <li>Over 20,000&times; faster than the standard simulation.</li>
+                <li>We made our own training data by generating 3D city blocks and simulating the signal across each one.</li>
+              </ul>
+              <p class="stack">Python · PyTorch · Sionna · Blender · NumPy</p>
+              <p class="links">
+                <a href="https://github.com/MEGmax/nn-propagation-model-for-urban-areas" target="_blank" rel="noopener"
+                  >Source on GitHub<span class="visually-hidden">: real-time radio coverage prediction</span></a
+                >
               </p>
             </div>
-            <!-- Keep this list in sync with the Skills section below. -->
-            <dl class="about-facts glass">
-              <div>
-                <dt>Languages</dt>
-                <dd>Python, C/C++, TypeScript/JavaScript, C#, Java, SQL (T-SQL, PostgreSQL), Ruby</dd>
-              </div>
-              <div>
-                <dt>Frameworks</dt>
-                <dd>React, Next.js, Node.js, ASP.NET / .NET, Ruby on Rails</dd>
-              </div>
-              <div>
-                <dt>Platforms &amp; tools</dt>
-                <dd>Power Apps, Power Automate, SharePoint, Azure, Git, GitHub Actions</dd>
-              </div>
-              <div>
-                <dt>ML / data</dt>
-                <dd>PyTorch, NumPy, Pandas, scikit-learn</dd>
-              </div>
-            </dl>
-          </div>
+          </article>
+
+          <article class="feature">
+            <picture class="feature-media">
+              <source
+                type="image/avif"
+                srcset="/assets/img/project-kart-league-640.avif 640w, /assets/img/project-kart-league-1280.avif 1280w"
+                sizes="(min-width: 900px) 460px, calc(100vw - 32px)"
+              />
+              <source
+                type="image/webp"
+                srcset="/assets/img/project-kart-league-640.webp 640w, /assets/img/project-kart-league-1280.webp 1280w"
+                sizes="(min-width: 900px) 460px, calc(100vw - 32px)"
+              />
+              <img
+                src="/assets/img/project-kart-league.jpg"
+                alt="Kart Night League website: upcoming cup nights and season standings"
+                loading="lazy"
+                decoding="async"
+                width="1280"
+                height="800"
+              />
+            </picture>
+            <div class="feature-body">
+              <p class="eyebrow">Side project · live</p>
+              <h3>Kart Night League</h3>
+              <p class="feature-lede">
+                A website for a weekly Mario Kart league. Players sign up for cup nights, get email invites, and watch
+                the season standings update after every race. Nine players have raced in its first season.
+              </p>
+              <p class="stack">React · MUI · Vite · Supabase · deployed to GitHub Pages by GitHub Actions</p>
+              <p class="links">
+                <a href="https://megmax.github.io/kart-league/" target="_blank" rel="noopener"
+                  >Live site<span class="visually-hidden">: Kart Night League</span></a
+                >
+                <a href="https://github.com/MEGmax/kart-league" target="_blank" rel="noopener"
+                  >Source<span class="visually-hidden">: Kart Night League</span></a
+                >
+              </p>
+            </div>
+          </article>
+
+          <h3 class="minor-title">Smaller builds</h3>
+          <ul class="minor">
+            <li>
+              <h4>Graphical Information System</h4>
+              <p>
+                A Google Maps-style app that plans the fastest route for a courier making many deliveries. Our route
+                planner placed 2nd out of 100+ teams in a route-efficiency competition.
+              </p>
+              <p class="stack">C++ · private repo</p>
+            </li>
+            <li>
+              <h4>Credit Card Chooser</h4>
+              <p>
+                Helps Canadians pick a credit card. Upload your spending and it shows which cards would pay you back the
+                most.
+              </p>
+              <p class="stack">Ruby on Rails · SQLite · private repo</p>
+            </li>
+            <li>
+              <h4>VWAP + RSI backtest</h4>
+              <!-- TODO: link the repo once it is public. -->
+              <p>
+                Tests a simple day-trading idea on past market data: buy when a stock dips below its average price for
+                the day, sell when it bounces back.
+              </p>
+              <p class="stack">Python</p>
+            </li>
+          </ul>
         </div>
       </section>
 
       <!-- ================================================================ Experience -->
       <section id="experience" class="section" tabindex="-1" aria-labelledby="experience-title">
         <div class="container">
-          <header class="section-head">
-            <p class="section-index">02</p>
-            <h2 id="experience-title">Experience</h2>
-          </header>
-          <!-- Company marks are text monograms. TODO: drop in real logos if you want them. -->
-          <ol class="timeline">
-            <li class="exp glass">
-              <div class="exp-mark" aria-hidden="true">CIBC</div>
-              <div class="exp-body">
-                <div class="exp-head">
-                  <h3>
-                    <a href="https://www.cibccm.com/" target="_blank" rel="noopener">CIBC Capital Markets</a>
-                  </h3>
-                  <!-- TODO: add CIBC start date, e.g. "<Month YYYY> – Present" -->
-                  <p class="exp-when"><span class="exp-now">Current</span> · Toronto, Canada</p>
-                </div>
-                <p class="exp-role">Analyst <span>· Client Data and Process Automation</span></p>
-                <ul>
-                  <li>
-                    Created an attestation platform with delegation-aware Power Fx logic and audit-trail permission
-                    controls, automating compliance sign-off for 100+ stakeholders.
-                  </li>
-                  <li>
-                    Automated tracking of 20,000+ annual client communications by engineering scalable Power Automate
-                    workflows, reducing manual processing overhead.
-                  </li>
-                </ul>
-                <ul class="tags" aria-label="Stack">
-                  <li>Power Apps (Canvas)</li>
-                  <li>Power Automate</li>
-                  <li>SharePoint</li>
-                  <li>Power Fx</li>
-                </ul>
+          <h2 id="experience-title">Experience</h2>
+          <p class="now">
+            <span class="now-tag">Now</span>
+            Tutoring high school students in math and physics, one-on-one.
+            <a href="https://www.superprof.ca/uoft-computer-engineering-graduate-with-high-school-average-teaching-math-and-physics.html" target="_blank" rel="noopener"
+              >My Superprof profile</a
+            >
+          </p>
+          <ol class="jobs">
+            <li class="job">
+              <div class="job-body">
+                <h3><a href="https://www.cibccm.com/" target="_blank" rel="noopener">CIBC Capital Markets</a></h3>
+                <p class="job-meta">Analyst, client data and automation · <span class="nowrap">May&ndash;Aug 2025</span></p>
+                <p>
+                  I built internal tools that took manual work off the client data team: an app that 100+ people use to
+                  sign off on compliance, and automatic tracking of client communications.
+                </p>
               </div>
+              <p class="job-stat"><span class="job-num">20,000+</span> client communications a year, tracked automatically</p>
             </li>
 
-            <li class="exp glass">
-              <div class="exp-mark" aria-hidden="true">NPX</div>
-              <div class="exp-body">
-                <div class="exp-head">
-                  <h3>
-                    <a href="https://www.npxinnovation.ca/" target="_blank" rel="noopener">Nuclear Promise X (NPX)</a>
-                  </h3>
-                  <p class="exp-when">May 2024 &ndash; May 2025</p>
-                </div>
-                <p class="exp-role">Software Engineering Intern <span>· PEY co-op</span></p>
-                <ul>
-                  <li>
-                    Built a React + Next.js QA web app projected to save $200K over 4 years, deployed to Azure
-                    Container Apps.
-                  </li>
-                  <li>Created an invoice manager automating 80% of the invoicing process.</li>
-                  <li>Improved routing logic in the ECHO tool, boosting efficiency by 6%.</li>
-                </ul>
+            <li class="job">
+              <div class="job-body">
+                <h3><a href="https://www.npxinnovation.ca/" target="_blank" rel="noopener">Nuclear Promise X (NPX)</a></h3>
+                <p class="job-meta">Software engineering intern, PEY co-op · <span class="nowrap">May 2024&ndash;May 2025</span></p>
+                <p>
+                  A year at a nuclear-industry innovation company. I built a web app for quality-assurance checks and an
+                  invoice tool that now handles 80% of invoicing on its own.
+                </p>
               </div>
+              <p class="job-stat"><span class="job-num">$200K</span> projected savings over four years from the QA app</p>
             </li>
 
-            <li class="exp glass">
-              <div class="exp-mark" aria-hidden="true">R</div>
-              <div class="exp-body">
-                <div class="exp-head">
-                  <h3>
-                    <a href="https://hatchery.engineering.utoronto.ca/team/ramuri/" target="_blank" rel="noopener"
-                      >Ramuri Science Inc.</a
-                    >
-                  </h3>
-                  <p class="exp-when">May 2023 &ndash; May 2024</p>
-                </div>
-                <p class="exp-role">Director of Engineering</p>
-                <ul>
-                  <li>Led an early-stage startup engineering team, securing Microsoft + UofT funding.</li>
-                  <li>Developed a CNN-based product recommendation model, boosting users by 82%.</li>
-                </ul>
+            <li class="job">
+              <div class="job-body">
+                <h3>
+                  <a href="https://hatchery.engineering.utoronto.ca/team/ramuri/" target="_blank" rel="noopener"
+                    >Ramuri Science</a
+                  >
+                </h3>
+                <p class="job-meta">Director of Engineering · <span class="nowrap">May 2023&ndash;May 2024</span></p>
+                <p>
+                  I led engineering at an early-stage startup, helped win funding from Microsoft and UofT, and built the
+                  product-recommendation model behind its growth.
+                </p>
               </div>
+              <p class="job-stat"><span class="job-num">+82%</span> users after the recommendations launched</p>
             </li>
 
-            <li class="exp glass">
-              <div class="exp-mark" aria-hidden="true">Q</div>
-              <div class="exp-body">
-                <div class="exp-head">
-                  <!-- questica.com now redirects to its parent company, Euna Solutions. -->
-                  <h3><a href="https://www.questica.com/" target="_blank" rel="noopener">Questica Inc.</a></h3>
-                  <p class="exp-when">May 2022 &ndash; Aug 2022</p>
-                </div>
-                <p class="exp-role">Software Engineering Intern</p>
-                <ul>
-                  <li>Built an integration dashboard with .NET 6 + C#, reducing data manipulation times by 50%.</li>
-                  <li>Optimized reporting with T-SQL scripts, cutting build times by 40%.</li>
-                </ul>
+            <li class="job">
+              <div class="job-body">
+                <!-- questica.com now redirects to its parent company, Euna Solutions. -->
+                <h3><a href="https://www.questica.com/" target="_blank" rel="noopener">Questica</a></h3>
+                <p class="job-meta">Software engineering intern · <span class="nowrap">May&ndash;Aug 2022</span></p>
+                <p>
+                  My first internship. I built a dashboard that halved the time spent preparing data, and sped up report
+                  builds by 40%.
+                </p>
               </div>
+              <p class="job-stat"><span class="job-num">2&times;</span> faster data preparation</p>
             </li>
           </ol>
         </div>
       </section>
 
-      <!-- ================================================================ Projects -->
-      <section id="projects" class="section" tabindex="-1" aria-labelledby="projects-title">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-index">03</p>
-            <h2 id="projects-title">Projects</h2>
-          </header>
-          <div class="project-grid">
-            <article class="project project-featured glass">
-              <img
-                class="project-media"
-                src="/assets/img/project-capstone.jpg"
-                alt="Path-loss map predicted by the model for a simulated city block, transmitter at the centre"
-                loading="lazy"
-                width="500"
-                height="500"
-              />
-              <div class="project-body">
-                <p class="project-kicker">Capstone · 2025&ndash;26</p>
-                <h3>Real-Time Radio Coverage Prediction</h3>
-                <p>
-                  A neural-network tool that predicts radio-wave coverage (path-loss maps) across urban areas in real
-                  time, as a fast alternative to ray-tracing simulation for planning where to place outdoor wireless
-                  transmitters.
-                </p>
-                <ul>
-                  <li>
-                    Built a data pipeline that generates 3D city scenes in Blender and ray-traces ground-truth path-loss
-                    maps with Sionna.
-                  </li>
-                  <li>
-                    Trained a diffusion model conditioned on building elevation and electrical distance to the
-                    transmitter.
-                  </li>
-                  <li>Predicts a coverage map in about 75&nbsp;ms, versus 30+ minutes per map with ray tracing.</li>
-                  <li>Four-person team project.</li>
-                </ul>
-                <ul class="tags" aria-label="Tools">
-                  <li>Python</li>
-                  <li>PyTorch</li>
-                  <li>Sionna</li>
-                  <li>Blender</li>
-                  <li>NumPy</li>
-                </ul>
-                <p class="project-links">
-                  <a
-                    class="link-arrow"
-                    href="https://github.com/MEGmax/nn-propagation-model-for-urban-areas"
-                    target="_blank"
-                    rel="noopener"
-                    >Source<span class="visually-hidden"> for Real-Time Radio Coverage Prediction</span></a
-                  >
-                </p>
-              </div>
-            </article>
-
-            <article class="project glass">
-              <img
-                class="project-media"
-                src="/assets/img/project-kart-league.jpg"
-                alt="Screenshot of the Kart Night League website"
-                loading="lazy"
-                width="1280"
-                height="800"
-              />
-              <div class="project-body">
-                <h3>Mario Kart Cup Nights</h3>
-                <p>Website for organizing Mario Kart cup nights.</p>
-                <ul>
-                  <li>Admins schedule cup nights; players RSVP and can opt in to email invites.</li>
-                  <li>Tracks race results and season standings.</li>
-                </ul>
-                <ul class="tags" aria-label="Tools">
-                  <li>React</li>
-                  <li>MUI</li>
-                  <li>Vite</li>
-                  <li>Supabase</li>
-                  <li>GitHub Actions</li>
-                  <li>GitHub Pages</li>
-                </ul>
-                <p class="project-links">
-                  <a class="link-arrow" href="https://megmax.github.io/kart-league/" target="_blank" rel="noopener"
-                    >Live site<span class="visually-hidden"> for Mario Kart Cup Nights</span></a
-                  >
-                  <a class="link-arrow" href="https://github.com/MEGmax/kart-league" target="_blank" rel="noopener"
-                    >Source<span class="visually-hidden"> for Mario Kart Cup Nights</span></a
-                  >
-                </p>
-              </div>
-            </article>
-
-            <article class="project glass">
-              <!-- TODO: replace the generated tile with a real screenshot -->
-              <div class="project-media project-tile" aria-hidden="true">Rails</div>
-              <div class="project-body">
-                <h3>Credit Card Chooser</h3>
-                <p>Rails backend for a Canadian credit card recommender.</p>
-                <ul>
-                  <li>Users upload their spending.</li>
-                  <li>Transactions are categorized.</li>
-                  <li>Cards are recommended based on the user&rsquo;s spending profile.</li>
-                </ul>
-                <ul class="tags" aria-label="Tools">
-                  <li>Ruby on Rails</li>
-                  <li>SQLite</li>
-                </ul>
-                <!-- TODO: the matching repo is private, so there is no source link. -->
-              </div>
-            </article>
-
-            <article class="project glass">
-              <!-- TODO: replace the generated tile with a real screenshot (e.g. an equity curve) -->
-              <div class="project-media project-tile" aria-hidden="true">VWAP · RSI</div>
-              <div class="project-body">
-                <h3>VWAP + RSI Backtest</h3>
-                <p>Python backtest of an intraday mean-reversion trading strategy using VWAP and RSI signals.</p>
-                <ul class="tags" aria-label="Tools">
-                  <li>Python</li>
-                </ul>
-                <!-- TODO: no matching repo found on github.com/MEGmax. Add the repo link once it exists. -->
-              </div>
-            </article>
-
-            <article class="project glass">
-              <!-- TODO: replace the generated tile with a real screenshot -->
-              <div class="project-media project-tile" aria-hidden="true">A*</div>
-              <div class="project-body">
-                <h3>Graphical Information System</h3>
-                <p>C++ Google Maps-style mapping app with Dijkstra and A* path-finding.</p>
-                <ul>
-                  <!-- VERIFY: ranking claim carried over from the old site. -->
-                  <li>Ranked 2nd of 100+ teams in a path-finding efficiency challenge.</li>
-                </ul>
-                <ul class="tags" aria-label="Tools">
-                  <li>C++</li>
-                </ul>
-                <!-- TODO: the matching repo is private, so there is no source link. -->
-              </div>
-            </article>
+      <!-- ================================================================ About -->
+      <section id="about" class="section" tabindex="-1" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <div class="about-copy">
+            <h2 id="about-title">About</h2>
+            <p class="lead">
+              I graduated in Computer Engineering from the
+              <a href="https://www.ece.utoronto.ca/" target="_blank" rel="noopener">University of Toronto</a> in June
+              2026 (BASc, including a PEY co-op year), with certificates in
+              <strong>Engineering Business</strong> and <strong>Artificial Intelligence Engineering</strong>.
+            </p>
+            <p>
+              Most of what I&rsquo;ve shipped is tooling that takes manual work off people: Power Platform workflows at
+              CIBC, a QA app and an invoice manager at NPX, a .NET integration dashboard at Questica. On the ML side
+              I&rsquo;ve built a CNN recommender for a startup and a diffusion model for radio coverage. I also tutor
+              high school students in math and physics.
+            </p>
           </div>
-        </div>
-      </section>
-
-      <!-- ================================================================ Skills -->
-      <!-- Keep in sync with the list in About. Logos: Devicon (MIT), self-hosted in /assets/img/skills/.
-           Power Platform items use text monograms. -->
-      <section id="skills" class="section" tabindex="-1" aria-labelledby="skills-title">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-index">04</p>
-            <h2 id="skills-title">Skills</h2>
-          </header>
-          <div class="skill-groups">
-            <div class="skill-group glass">
-              <h3>Languages</h3>
-              <ul class="skills">
-                <li><img src="/assets/img/skills/python-original.svg" alt="" width="40" height="40" />Python</li>
-                <li><img src="/assets/img/skills/cplusplus-original.svg" alt="" width="40" height="40" />C/C++</li>
-                <li>
-                  <img src="/assets/img/skills/typescript-original.svg" alt="" width="40" height="40" />TypeScript /
-                  JavaScript
-                </li>
-                <li><img src="/assets/img/skills/csharp-original.svg" alt="" width="40" height="40" />C#</li>
-                <li><img src="/assets/img/skills/java-original.svg" alt="" width="40" height="40" />Java</li>
-                <li>
-                  <img src="/assets/img/skills/postgresql-original.svg" alt="" width="40" height="40" />SQL (T-SQL,
-                  PostgreSQL)
-                </li>
-                <li><img src="/assets/img/skills/ruby-original.svg" alt="" width="40" height="40" />Ruby</li>
-              </ul>
+          <!-- The one place skills are listed. -->
+          <dl class="facts">
+            <div>
+              <dt>Languages</dt>
+              <dd>Python, C/C++, TypeScript/JavaScript, C#, Java, SQL (T-SQL, PostgreSQL), Ruby</dd>
             </div>
-            <div class="skill-group glass">
-              <h3>Frameworks</h3>
-              <ul class="skills">
-                <li><img src="/assets/img/skills/react-original.svg" alt="" width="40" height="40" />React</li>
-                <li>
-                  <img class="skill-invert" src="/assets/img/skills/nextjs-original.svg" alt="" width="40" height="40" />Next.js
-                </li>
-                <li><img src="/assets/img/skills/nodejs-original.svg" alt="" width="40" height="40" />Node.js</li>
-                <li><img src="/assets/img/skills/dot-net-original.svg" alt="" width="40" height="40" />ASP.NET / .NET</li>
-                <li><img src="/assets/img/skills/rails-plain.svg" alt="" width="40" height="40" />Ruby on Rails</li>
-              </ul>
+            <div>
+              <dt>Frameworks</dt>
+              <dd>React, Next.js, Node.js, ASP.NET / .NET, Ruby on Rails</dd>
             </div>
-            <div class="skill-group glass">
-              <h3>Platforms &amp; Tools</h3>
-              <ul class="skills">
-                <li><span class="skill-mono" aria-hidden="true">PA</span>Power Apps</li>
-                <li><span class="skill-mono" aria-hidden="true">PAu</span>Power Automate</li>
-                <li><span class="skill-mono" aria-hidden="true">SP</span>SharePoint</li>
-                <li><img src="/assets/img/skills/azure-original.svg" alt="" width="40" height="40" />Azure</li>
-                <li><img src="/assets/img/skills/git-original.svg" alt="" width="40" height="40" />Git</li>
-                <li>
-                  <img src="/assets/img/skills/githubactions-original.svg" alt="" width="40" height="40" />GitHub Actions
-                </li>
-              </ul>
+            <div>
+              <dt>Platforms</dt>
+              <dd>Power Apps, Power Automate, SharePoint, Azure, Git, GitHub Actions</dd>
             </div>
-            <div class="skill-group glass">
-              <h3>ML / Data</h3>
-              <ul class="skills">
-                <li><img src="/assets/img/skills/pytorch-original.svg" alt="" width="40" height="40" />PyTorch</li>
-                <li><img src="/assets/img/skills/numpy-original.svg" alt="" width="40" height="40" />NumPy</li>
-                <li><img src="/assets/img/skills/pandas-original.svg" alt="" width="40" height="40" />Pandas</li>
-                <li>
-                  <img src="/assets/img/skills/scikitlearn-original.svg" alt="" width="40" height="40" />scikit-learn
-                </li>
-              </ul>
+            <div>
+              <dt>ML / data</dt>
+              <dd>PyTorch, NumPy, Pandas, scikit-learn</dd>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================ Education -->
-      <section id="education" class="section" tabindex="-1" aria-labelledby="education-title">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-index">05</p>
-            <h2 id="education-title">Education</h2>
-          </header>
-          <article class="edu glass">
-            <div class="edu-main">
-              <img class="edu-crest" src="/assets/img/uoft-crest.png" alt="University of Toronto crest" width="112" height="186" />
-              <h3>
-                <a href="https://www.ece.utoronto.ca/" target="_blank" rel="noopener">University of Toronto</a>
-              </h3>
-              <p class="edu-degree">Bachelor of Applied Science in Computer Engineering (BASc)</p>
-              <p class="edu-meta">2021 &ndash; 2026 · includes PEY co-op year · Toronto, Canada</p>
+            <div>
+              <dt>Coursework</dt>
+              <dd>Computer Architecture, Operating Systems, Algorithms and Data Structures, Software Engineering</dd>
             </div>
-            <div class="edu-courses">
-              <h4>Relevant coursework</h4>
-              <ul class="tags">
-                <li>Computer Architecture</li>
-                <li>Operating Systems</li>
-                <li>Algorithms and Data Structures</li>
-                <li>Software Engineering</li>
-              </ul>
-            </div>
-          </article>
+          </dl>
         </div>
       </section>
 
       <!-- ================================================================ Contact -->
       <section id="contact" class="section section-contact" tabindex="-1" aria-labelledby="contact-title">
         <div class="container">
-          <header class="section-head">
-            <p class="section-index">06</p>
-            <h2 id="contact-title">Contact</h2>
-          </header>
-          <p class="contact-lead">The fastest way to reach me is email.</p>
-          <a class="contact-email" href="mailto:matthew.grech21@gmail.com">matthew.grech21@gmail.com</a>
+          <h2 id="contact-title">Contact</h2>
+          <p class="contact-lead">Email is the fastest way to reach me.</p>
+          <p class="contact-email-row">
+            <a class="contact-email" href="mailto:matthew.grech21@gmail.com">matthew.grech21<wbr />@gmail.com</a>
+            <button class="btn btn-secondary btn-small" type="button" data-copy="matthew.grech21@gmail.com" hidden>
+              Copy
+            </button>
+            <span class="visually-hidden" role="status" data-copy-status></span>
+          </p>
           <ul class="contact-links">
+            <li><a href="https://www.linkedin.com/in/mattgrech0" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/MEGmax" target="_blank" rel="noopener">GitHub</a></li>
             <li>
-              <a class="btn btn-glass" href="https://www.linkedin.com/in/mattgrech0" target="_blank" rel="noopener">
-                <svg class="icon" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
-                  <path
-                    fill="currentColor"
-                    d="M116 3H12a8.91 8.91 0 00-9 8.8v104.42a8.91 8.91 0 009 8.78h104a8.93 8.93 0 009-8.81V11.77A8.93 8.93 0 00116 3zM39.17 107H21.06V48.73h18.11zm-9-66.21a10.5 10.5 0 1110.49-10.5 10.5 10.5 0 01-10.54 10.48zM107 107H88.89V78.65c0-6.75-.12-15.44-9.41-15.44s-10.87 7.36-10.87 15V107H50.53V48.73h17.36v8h.24c2.42-4.58 8.32-9.41 17.13-9.41C103.6 47.28 107 59.35 107 75z"
-                  />
-                </svg>
-                <span>linkedin.com/in/mattgrech0</span>
-              </a>
-            </li>
-            <li>
-              <a class="btn btn-glass" href="https://github.com/MEGmax" target="_blank" rel="noopener">
-                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                  <path
-                    fill="currentColor"
-                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
-                  />
-                </svg>
-                <span>github.com/MEGmax</span>
-              </a>
-            </li>
-            <li>
-              <a class="btn btn-glass" href="/assets/resume/Matthew_Grech_Resume.pdf" target="_blank" rel="noopener">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6"
-                  />
-                </svg>
-                <span>Resume (PDF)</span>
-              </a>
+              <a href="https://www.superprof.ca/uoft-computer-engineering-graduate-with-high-school-average-teaching-math-and-physics.html" target="_blank" rel="noopener"
+                >Tutoring on Superprof</a
+              >
             </li>
           </ul>
-          <p class="contact-place">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 21s-7-6.1-7-11.5a7 7 0 0114 0C19 14.9 12 21 12 21zM12 12.25a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"
-              />
-            </svg>
-            Toronto, Canada
-          </p>
+          <p class="contact-place">Toronto, Canada</p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>&copy; <span data-year>2026</span> Matthew Grech</p>
+      <p>&copy; <span data-year>2026</span> Matthew Grech · MEGmax</p>
     </footer>
   </body>
 </html>

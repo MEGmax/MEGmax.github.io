@@ -13,27 +13,23 @@ All credit for the original design and structure goes to the creator. My contrib
 </p>
 
 ## Sections 📚
-✔️ About me\
+✔️ Work (projects)\
 ✔️ Experience\
-✔️ Projects \
-✔️ Skills \
-✔️ Education\
-✔️ Contact Info\
-✔️ Resume
+✔️ About (education, skills)\
+✔️ Contact
 
 ## Features 📋
-⚡️ Fully Responsive\
-⚡️ Valid HTML5 & CSS3\
-⚡️ Typing animation using `Typed.js`\
-⚡️ Easy to modify
+⚡️ Hero "signal field": a WebGL shader + GPU particle field that traces the name, then lets go\
+⚡️ Static still of the field for reduced motion, no WebGL, and low-power devices\
+⚡️ Rendering pauses when the hero is off screen or the tab is hidden\
+⚡️ Mobile-first layout with a bottom nav bar
 
 To view the live site, **[click here](https://megmax.github.io/)**
 
 ## Tools Used 🛠️
-* [<b>GitHub Pages</b>](https://create-react-app.dev/docs/deployment/#github-pages) - To host my static website (HTML, CSS, JS).
-* [<b>Materialize</b>](https://materializecss.com/) - A CSS framework to get Google's Material Design components.
-* [<b>Typed.js</b>](https://mattboldt.com/demos/typed-js/) - JavaScript Library
-* [<b>Devicon</b>](https://devicon.dev/) - Skill logos (MIT), self-hosted in `assets/img/skills/`
+* [<b>Vite</b>](https://vite.dev/) + TypeScript, deployed to GitHub Pages by GitHub Actions (`npm run build` → `dist/`)
+* [<b>three.js</b>](https://threejs.org/) - WebGL renderer for the hero, loaded lazily
+* Fonts: [Archivo](https://github.com/Omnibus-Type/Archivo) and [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) (OFL), self-hosted and subset
 
 ## License 📄
 This project is licensed under the MIT License - see the [LICENSE.md](./LICENSE) file for details.

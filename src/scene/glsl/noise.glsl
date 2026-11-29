@@ -64,12 +64,10 @@ float snoise(vec3 v) {
   return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
 }
 
-// Cyclic cyan -> violet -> magenta -> cyan ramp (uA, uB, uC from src/palette.ts).
+// Signal-field ramp, clamped (not cyclic): weak -> medium -> strong, like a
+// coverage heatmap. a, b, c are fieldLow, fieldMid, fieldHigh from src/palette.ts.
 vec3 ramp(float x, vec3 a, vec3 b, vec3 c) {
-  x = fract(x) * 3.0;
-  float s = fract(x);
-  s = s * s * (3.0 - 2.0 * s);
-  if (x < 1.0) return mix(a, b, s);
-  if (x < 2.0) return mix(b, c, s);
-  return mix(c, a, s);
+  x = clamp(x, 0.0, 1.0) * 2.0;
+  if (x < 1.0) return mix(a, b, smoothstep(0.0, 1.0, x));
+  return mix(b, c, smoothstep(1.0, 2.0, x));
 }

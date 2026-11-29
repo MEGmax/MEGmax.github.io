@@ -1,19 +1,44 @@
 import { initNav } from './nav';
-import { initSmoothScroll } from './scroll';
 
 const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-const scroller = initSmoothScroll(reduceMotion.matches);
-initNav(scroller);
+initNav();
 
 const year = document.querySelector('[data-year]');
 if (year) year.textContent = String(new Date().getFullYear());
 
-// ---- Background scene ------------------------------------------------------
-// The hero is plain HTML/CSS and paints immediately. Three.js and the shaders
-// are a separate chunk, fetched once the page has loaded and the main thread
-// is idle.
+// ---- Copy email --------------------------------------------------------------
+// For visitors without a mail client set up. Hidden unless the Clipboard API exists.
+const status = document.querySelector<HTMLElement>('[data-copy-status]');
+for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+  if (!navigator.clipboard) continue;
+  btn.hidden = false;
+  btn.addEventListener('click', async () => {
+    let msg = 'Copied';
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+    } catch {
+      msg = 'Copy failed';
+    }
+    btn.textContent = msg;
+    if (status) status.textContent = msg === 'Copied' ? 'Email address copied' : msg;
+    setTimeout(() => (btn.textContent = 'Copy'), 2000);
+  });
+}
+
+// ---- Hero signal field ----------------------------------------------------------
+// The hero is plain HTML/CSS over a static image of the field, so it paints
+// immediately. Three.js and the shaders are a separate chunk, fetched once the
+// page has loaded and the main thread is idle, and only when the visitor wants
+// motion and the device can afford it.
+
+type NavigatorHints = Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+
+function isLowPower(): boolean {
+  const n = navigator as NavigatorHints;
+  return !!n.connection?.saveData || (n.deviceMemory ?? 8) <= 2 || (n.hardwareConcurrency || 8) <= 2;
+}
 
 function hasWebGL2(): boolean {
   try {
@@ -25,26 +50,31 @@ function hasWebGL2(): boolean {
   }
 }
 
-function useFallback() {
-  root.dataset.scene = 'fallback';
-}
-
+let requested = false;
 function loadScene() {
+  if (requested) return;
+  if (reduceMotion.matches) {
+    root.dataset.scene = 'static';
+    return;
+  }
   const canvas = document.getElementById('scene') as HTMLCanvasElement | null;
-  if (!canvas || !hasWebGL2()) return useFallback();
-
+  const heroEl = document.getElementById('intro');
+  if (!canvas || !heroEl || isLowPower() || !hasWebGL2()) {
+    root.dataset.scene = 'fallback';
+    return;
+  }
+  requested = true;
   import('./scene')
     .then(({ startScene }) =>
       startScene({
         canvas,
+        heroEl,
         nameEl: document.getElementById('hero-name'),
-        heroEl: document.getElementById('intro'),
-        sectionEls: [...document.querySelectorAll<HTMLElement>('main > section[id]')],
         reduceMotion,
         debug: new URLSearchParams(location.search).has('debug'),
       }),
     )
-    .catch(useFallback);
+    .catch(() => (root.dataset.scene = 'fallback'));
 }
 
 const whenIdle = (cb: () => void) =>
@@ -52,3 +82,6 @@ const whenIdle = (cb: () => void) =>
 
 if (document.readyState === 'complete') whenIdle(loadScene);
 else addEventListener('load', () => whenIdle(loadScene), { once: true });
+
+// Turned reduced motion off mid-visit: load the field then.
+reduceMotion.addEventListener('change', (e) => !e.matches && whenIdle(loadScene));

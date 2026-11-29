@@ -32,7 +32,6 @@ export interface ParticleFrame {
   pointerVY: number;
   pointerActive: number;
   alpha: number;
-  shift: number;
 }
 
 const hash = (n: number) => {
@@ -130,7 +129,6 @@ export class ParticleField {
         tTarget: { value: this.target },
         uSize: { value: pointSize },
         uDpr: { value: 1 },
-        uShift: { value: 0 },
         uAlpha: { value: 0 },
         uGather: { value: 0 },
         ...colors,
@@ -200,7 +198,6 @@ export class ParticleField {
     mu.tPos.value = this.gpu.getCurrentRenderTarget(this.posVar).texture;
     mu.tVel.value = this.gpu.getCurrentRenderTarget(this.velVar).texture;
     mu.uAlpha.value = f.alpha;
-    mu.uShift.value = f.shift;
     mu.uGather.value = f.gather;
   }
 
