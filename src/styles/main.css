@@ -527,17 +527,6 @@ html[data-scene='webgl'] .scene {
     object-fit: cover;
   }
 }
-/* Stands in for a screenshot or demo that hasn't been added yet. */
-.media-placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 10;
-  border: 1px dashed var(--c-border);
-  border-radius: var(--radius);
-  background: var(--c-surface);
-  color: var(--c-muted);
-  font-size: var(--step-sm);
-}
 .feature-lede {
   max-width: 58ch;
   margin-top: 0.75rem;
@@ -560,33 +549,85 @@ html[data-scene='webgl'] .scene {
   }
 }
 
-.minor-title {
+.more-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
   margin-top: clamp(72px, 10vw, 120px);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
-.minor {
+.carousel-nav {
+  display: flex;
+  gap: 8px;
+}
+.carousel-nav[hidden] {
+  display: none;
+}
+.carousel-btn {
   display: grid;
-  gap: 32px;
-  padding: 0;
-  list-style: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--c-border);
+  color: var(--c-ink);
+  font: 700 1.125rem/1 var(--font-body);
+  cursor: pointer;
 }
-.minor h4 {
+.carousel-btn:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1.5px var(--c-ink);
+}
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+/* Sideways scroller: swipe on touch, arrows or keyboard elsewhere. The next card peeks in. */
+.carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 320px);
+  gap: 16px;
+  padding: 0 0 12px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border) transparent;
+}
+.carousel:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 4px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  scroll-snap-align: start;
+}
+.card h4 {
   font-size: 1.0625rem;
   font-weight: 650;
 }
-.minor p:not(.stack) {
-  margin-top: 0.4rem;
-  max-width: 52ch;
+.card p:not(.stack):not(.eyebrow):not(.links) {
+  margin-top: 0.5rem;
   color: var(--c-muted);
 }
-.minor .stack {
-  margin-top: 0.5rem;
+.card strong {
+  color: var(--c-ink);
 }
-@media (min-width: 900px) {
-  .minor {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px;
-  }
+.card .stack {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+.card .links {
+  margin-top: 0.25rem;
 }
 
 /* ---- Experience ------------------------------------------------------------ */

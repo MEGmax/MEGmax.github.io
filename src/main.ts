@@ -55,6 +55,30 @@ if (demos.length) {
   reduceMotion.addEventListener('change', syncDemos);
 }
 
+// ---- More-projects carousel -------------------------------------------------------
+// Native horizontal scroll with snap; the buttons just scroll by one card.
+const track = document.querySelector<HTMLElement>('[data-carousel]');
+const nav = document.querySelector<HTMLElement>('[data-carousel-nav]');
+if (track && nav) {
+  const [prev, next] = nav.querySelectorAll<HTMLButtonElement>('button');
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    nav.hidden = max <= 1;
+    prev.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= max - 1;
+  };
+  for (const btn of [prev, next]) {
+    btn.addEventListener('click', () => {
+      const card = track.querySelector('li');
+      const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
+      track.scrollBy({ left: Number(btn.dataset.dir) * step, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+  }
+  track.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(track);
+  update();
+}
+
 // ---- Hero signal field ----------------------------------------------------------
 // The hero is plain HTML/CSS over a static image of the field, so it paints
 // immediately. Three.js and the shaders are a separate chunk, fetched once the

@@ -54,7 +54,8 @@
     <link rel="stylesheet" href="/src/styles/main.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>
-
+<script data-goatcounter="https://megmax.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
@@ -85,8 +86,7 @@
           <h1 id="hero-name" class="hero-name">Matthew Grech</h1>
           <p class="hero-role"><span>Software Engineer</span> <span class="hero-sep" aria-hidden="true">|</span> <span>UofT CompE &rsquo;26</span></p>
           <p class="hero-line">
-            Building is really fast now. I like taking an idea from a rough sketch to something people actually use,
-            quickly.
+            Building is really fast now. I take ideas from rough sketch to something people use.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#work">See my work</a>
@@ -132,29 +132,21 @@
               />
             </picture>
             <div class="feature-body">
-              <p class="eyebrow">Capstone (ECE496, U of T) · 2025&ndash;26 · team of four</p>
+              <p class="eyebrow">Capstone · ECE496 · team of four, supervised by Prof. Costas Sarris</p>
               <h3>Real-time radio coverage prediction</h3>
               <p class="feature-lede">
-                Before putting up a wireless transmitter, you need to know where its signal will reach, which is usually
-                worked out with slow ray-tracing simulations. Our team of four, supervised by Prof. Costas Sarris, built a
-                model that generates the same path-loss map in about 30 seconds on a MacBook Air M4 with no GPU (an
-                expected ~1 second on a GPU). That met our goal of being at least 10&times; faster than ray tracing.
+                A model that maps where a wireless signal will reach, at least 10&times; faster than ray-tracing
+                simulation.
               </p>
               <ul>
-                <li>
-                  Trained on 46 city scenes and tested on 4 it had never seen, its maps were off by 6.09&nbsp;dB on average
-                  (mean absolute error), with a median error of 2.09&nbsp;dB.
-                </li>
-                <li>We made our own training data by generating 3D city blocks and simulating the signal across each one.</li>
-                <li>
-                  My role: I designed and built the time-conditioned U-Net diffusion model, the dataset loaders,
-                  hyperparameter tuning, and the inference and backtesting scripts.
-                </li>
+                <li>~30&nbsp;s per map on a MacBook Air M4 with no GPU (~1&nbsp;s expected on a GPU).</li>
+                <li>6.09&nbsp;dB mean error, 2.09&nbsp;dB median, on 4 city scenes it never saw in training.</li>
+                <li>My part: the U-Net diffusion model, data loaders, tuning and inference scripts.</li>
               </ul>
-              <p class="stack">Python · PyTorch · Sionna RT · Blender · NumPy · Diffusion U-Net</p>
+              <p class="stack">Python · PyTorch · Sionna RT · Blender · Diffusion U-Net</p>
               <p class="links">
                 <a href="https://github.com/MEGmax/nn-propagation-model-for-urban-areas" target="_blank" rel="noopener"
-                  >Source on GitHub<span class="visually-hidden">: real-time radio coverage prediction</span></a
+                  >Source<span class="visually-hidden">: real-time radio coverage prediction</span></a
                 >
                 <!-- TODO(matthew): add the link to the capstone slides, then uncomment:
                 <a href="SLIDES_URL" target="_blank" rel="noopener"
@@ -162,6 +154,39 @@
                 >
                 -->
               </p>
+            </div>
+          </article>
+
+          <article class="feature">
+            <div class="feature-media">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="/assets/img/project-task-app-poster.webp"
+                width="960"
+                height="540"
+                aria-label="MEARN demo: completing a task raises the completed count from 13 to 14 and the pet's happiness score from 9 to 9.3"
+              >
+                <source src="/assets/media/task-app-demo.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="feature-body">
+              <p class="eyebrow">Sep&ndash;Dec 2025</p>
+              <h3>MEARN: gamified task app</h3>
+              <p class="feature-lede">A to-do app where your pet gets happier as you finish tasks. Share task groups with friends and watch their pets too.</p>
+              <ul>
+                <li>My part: the REST API, PostgreSQL schema, Jest-tested services and Docker setup.</li>
+              </ul>
+              <p class="stack">Next.js · TypeScript · PostgreSQL · Docker · Jest</p>
+              <!-- TODO(matthew): add the repo link, then uncomment:
+              <p class="links">
+                <a href="REPO_URL" target="_blank" rel="noopener"
+                  >Source<span class="visually-hidden">: MEARN task app</span></a
+                >
+              </p>
+              -->
             </div>
           </article>
 
@@ -189,11 +214,8 @@
             <div class="feature-body">
               <p class="eyebrow">Side project · live</p>
               <h3>Kart Night League</h3>
-              <p class="feature-lede">
-                A website for a weekly Mario Kart league. Players sign up for cup nights, get email invites, and watch
-                the season standings update after every race. Nine players have raced in its first season.
-              </p>
-              <p class="stack">React · MUI · Vite · Supabase · deployed to GitHub Pages by GitHub Actions</p>
+              <p class="feature-lede">A site for a weekly Mario Kart league: sign-ups, email invites and live standings. Nine players in season one.</p>
+              <p class="stack">React · Supabase · GitHub Actions</p>
               <p class="links">
                 <a href="https://megmax.github.io/kart-league/" target="_blank" rel="noopener"
                   >Live site<span class="visually-hidden">: Kart Night League</span></a
@@ -205,174 +227,75 @@
             </div>
           </article>
 
-          <article class="feature">
-            <div class="feature-media">
-              <!-- TODO(matthew): add a screenshot at public/assets/img/project-gis.jpg, then replace the
-                   placeholder below with (set width/height to the image's real pixel size):
-              <img src="/assets/img/project-gis.jpg" alt="DESCRIBE THE SCREENSHOT" loading="lazy" decoding="async" width="WIDTH" height="HEIGHT" />
-              -->
-              <div class="media-placeholder"><p>Screenshot coming soon</p></div>
+          <div class="more-head">
+            <h3 id="more-title" class="minor-title">More projects</h3>
+            <div class="carousel-nav" data-carousel-nav hidden>
+              <button class="carousel-btn" type="button" data-dir="-1" aria-controls="more-list" aria-label="Previous projects">&larr;</button>
+              <button class="carousel-btn" type="button" data-dir="1" aria-controls="more-list" aria-label="Next projects">&rarr;</button>
             </div>
-            <div class="feature-body">
-              <p class="eyebrow">Course project (ECE297, U of T) · team of three</p>
-              <h3>Graphical Information System</h3>
-              <p class="feature-lede">
-                A Google Maps-style desktop app in C++. It also solves a multi-stop courier routing problem: planning
-                pickups and drop-offs across many depots.
+          </div>
+          <!-- Swipe or scroll sideways; the arrow buttons appear once JS runs. -->
+          <ul id="more-list" class="carousel" tabindex="0" aria-labelledby="more-title" data-carousel>
+            <li class="card">
+              <!-- TODO(matthew): with a screenshot (public/assets/img/project-gis.jpg) this can move back up to a full card. -->
+              <p class="eyebrow">ECE297 · team of three</p>
+              <h4>Graphical Information System</h4>
+              <p>A Google Maps-style C++ app that also plans multi-stop courier routes.</p>
+              <!-- TODO(matthew): confirm how many teams were in the class (the old résumé said "2nd of 100+"). -->
+              <p>
+                <strong>2nd in the class</strong>, 2.6% off first. We tested 11 routing algorithms with nightly runs on
+                40 lab machines.
               </p>
-              <ul>
-                <li>
-                  We benchmarked about 11 routing approaches (greedy, genetic, branch-and-cut and several
-                  simulated-annealing variants). A script compiled each solver, ran it 1,000 times and graphed the
-                  scores, every night across 40 lab machines, and logged the score of every commit so we could submit
-                  the best version.
-                </li>
-                <li>
-                  Testing also killed ideas early: straight-line distance predicted travel time well in Toronto
-                  (r&sup2;&nbsp;=&nbsp;0.91) but not in London (0.62), where trips of the same distance varied by up to
-                  300%.
-                </li>
-                <!-- TODO(matthew): confirm how many teams were in the class. The old résumé said "2nd of 100+";
-                     add the count back here if it's right. -->
-                <li>Simulated annealing with shift and reversal moves placed 2nd in the class, 2.6% behind first.</li>
-                <li>
-                  Also has colour-blind and night modes, keyboard navigation, fuzzy street search, a GPT-3 help
-                  assistant, live weather, QR codes that send directions to your phone, and multithreaded loading with a
-                  progress bar.
-                </li>
-              </ul>
               <p class="stack">C++ · private repo</p>
               <p class="links">
                 <a href="https://docs.google.com/presentation/d/1hwzLYkLItXiVcDTan4sXuOhD5XGmFZFGspzRg0L-M2w/edit?usp=sharing" target="_blank" rel="noopener"
                   >Slides<span class="visually-hidden">: Graphical Information System</span></a
                 >
               </p>
-            </div>
-          </article>
-
-          <article class="feature">
-            <div class="feature-media">
-              <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                poster="/assets/img/project-task-app-poster.webp"
-                width="960"
-                height="540"
-                aria-label="MEARN demo: completing a task raises the completed count from 13 to 14 and the pet's happiness score from 9 to 9.3"
-              >
-                <source src="/assets/media/task-app-demo.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="feature-body">
-              <p class="eyebrow">Sep&ndash;Dec 2025</p>
-              <h3>MEARN: gamified task app</h3>
-              <p class="feature-lede">
-                A task app with friends, shared task groups and levelling. Everyone has a Tamagotchi-style pet whose
-                happiness goes up as they finish tasks, and you can see how your friends&rsquo; pets are doing.
-              </p>
-              <ul>
-                <li>
-                  I built the REST API routes and a normalized PostgreSQL schema for accounts, friend requests and
-                  groups.
-                </li>
-                <li>I split the logic into services tested with Jest, and containerized the dev setup with Docker Compose.</li>
-              </ul>
-              <p class="stack">Next.js · TypeScript · PostgreSQL · Docker · Jest</p>
-              <!-- TODO(matthew): add the repo link, then uncomment:
-              <p class="links">
-                <a href="REPO_URL" target="_blank" rel="noopener"
-                  >Source<span class="visually-hidden">: MEARN task app</span></a
-                >
-              </p>
-              -->
-            </div>
-          </article>
-
-          <article class="feature">
-            <div class="feature-media">
-              <!-- TODO(matthew): add a short looping demo at public/assets/media/ramuri-demo.mp4 (muted, a few seconds)
-                   and a poster frame at public/assets/img/project-ramuri-poster.webp, then replace the placeholder
-                   below with (set width/height to the video's real pixel size):
-              <video muted loop playsinline preload="none" poster="/assets/img/project-ramuri-poster.webp"
-                width="WIDTH" height="HEIGHT" aria-label="Demo of the Ramuri extension: a brand's ethical rating and recommended alternatives on a product page">
-                <source src="/assets/media/ramuri-demo.mp4" type="video/mp4" />
-              </video>
-                   A GIF works too, as an <img> with the same alt text, but an MP4 is far smaller. -->
-              <div class="media-placeholder"><p>Demo coming soon</p></div>
-            </div>
-            <div class="feature-body">
+            </li>
+            <li class="card">
+              <!-- TODO(matthew): with a demo (public/assets/media/ramuri-demo.mp4) this can move back up to a full card. -->
               <p class="eyebrow">Ramuri Science · 2023&ndash;24</p>
-              <h3>Ramuri: ethical-shopping Chrome extension</h3>
-              <p class="feature-lede">
-                A browser extension that rates brands on their ethical impact and recommends alternatives from partner
-                brands.
-              </p>
-              <ul>
-                <li>
-                  I built the recommendations menu that opens on product pages, from our UI designer&rsquo;s Figma
-                  design, and led the AlexNet-based visual-similarity model meant to fill it with similar products.
-                </li>
-                <li>
-                  I wrote the scraping that pulls brand names, product titles and images from about 100 retailers, and
-                  kept a sheet of how each brand is scraped so future bugs are easier to trace.
-                </li>
-                <li>
-                  I tested and shipped several versions to the Chrome Web Store, and fixed bugs, including one that sent
-                  people to a &ldquo;Thank you for downloading Ramuri&rdquo; page long after they&rsquo;d installed it.
-                </li>
-                <li>I also started building out the company website from Figma designs, and documented and cleaned up the codebase.</li>
-              </ul>
-              <p class="stack">JavaScript · Chrome Extensions · web scraping · PyTorch (CNN)</p>
-            </div>
-          </article>
-
-          <h3 class="minor-title">Smaller builds</h3>
-          <ul class="minor">
-            <li>
-              <h4>Credit Card Chooser</h4>
-              <p>
-                Helps Canadians pick a credit card. Upload your spending and it shows which cards would pay you back the
-                most.
-              </p>
-              <p class="stack">Ruby on Rails · SQLite · private repo</p>
+              <h4>Ramuri Chrome extension</h4>
+              <p>Rates brands on ethics and suggests better alternatives while you shop.</p>
+              <p>I built the recommendations menu and scraping for ~100 retailers, and <strong>shipped it to the Chrome Web Store</strong>.</p>
+              <p class="stack">JavaScript · PyTorch</p>
             </li>
-            <li>
-              <h4>VWAP + RSI backtest</h4>
-              <!-- TODO: link the repo once it is public. -->
-              <p>
-                Tests a simple day-trading idea on past market data: buy when a stock dips below its average price for
-                the day, sell when it bounces back.
-              </p>
-              <p class="stack">Python</p>
+            <li class="card">
+              <p class="eyebrow">APS360 · 2023</p>
+              <h4>Toronto temperature forecast</h4>
+              <p>An LSTM that predicts next-hour temperature from the last 4 hours of weather.</p>
+              <p>Tested on <strong>all of 2018</strong> (8,000+ hours) against a VARMAX baseline.</p>
+              <p class="stack">Python · Keras · Pandas</p>
             </li>
-            <li>
-              <h4>Toronto temperature forecasting</h4>
-              <p>
-                An LSTM that predicts the next hour&rsquo;s temperature from the previous 4 hours of six weather
-                variables. Trained on 2015&ndash;2017 hourly data from a Toronto station (Government of Canada), tested on
-                all of 2018 (8,000+ hours) and compared against a VARMAX baseline.
-              </p>
-              <p class="stack">APS360 · 2023 · Python · Keras/TensorFlow · Pandas · scikit-learn</p>
-            </li>
-            <li>
+            <li class="card">
+              <p class="eyebrow">ECE552 · 2025</p>
               <h4>CPU architecture simulators</h4>
               <p>
-                Extended a cycle-level processor simulator with a Tomasulo out-of-order pipeline, two-level branch
-                predictors and cache prefetchers (including next-line), checked with custom microbenchmarks on
-                SPEC-style workloads.
+                Added out-of-order execution (Tomasulo), two-level branch predictors and cache prefetchers to a
+                cycle-level CPU simulator.
               </p>
-              <p class="stack">ECE552 · 2025 · C</p>
+              <p class="stack">C</p>
+            </li>
+            <li class="card">
+              <p class="eyebrow">Side project</p>
+              <h4>Credit Card Chooser</h4>
+              <p>Upload your spending and see which Canadian credit cards pay you back the most.</p>
+              <p class="stack">Ruby on Rails · private repo</p>
+            </li>
+            <li class="card">
+              <!-- TODO: link the repo once it is public. -->
+              <p class="eyebrow">Side project</p>
+              <h4>VWAP + RSI backtest</h4>
+              <p>Tests buying when a stock dips below its daily average price and selling the bounce.</p>
+              <p class="stack">Python</p>
             </li>
             <!-- TODO(matthew): add the link to your merged Lichess pull request, then uncomment this card:
-            <li>
-              <h4>Open source: Lichess</h4>
-              <p>
-                Contributed to lichess-org/lila, the open-source chess server (Scala/Play backend, TypeScript
-                frontend).
-              </p>
-              <p class="stack">ECE444 · Scala · TypeScript</p>
+            <li class="card">
+              <p class="eyebrow">ECE444 · open source</p>
+              <h4>Lichess</h4>
+              <p>Contributed to lichess-org/lila, the open-source chess server.</p>
+              <p class="stack">Scala · TypeScript</p>
               <p class="links">
                 <a href="PR_URL" target="_blank" rel="noopener"
                   >Pull request<span class="visually-hidden">: Lichess contribution</span></a
@@ -390,9 +313,9 @@
           <h2 id="experience-title">Experience</h2>
           <p class="now">
             <span class="now-tag">Now</span>
-            Tutoring high school students in math and physics, one-on-one.
+            Tutoring high school math and physics.
             <a href="https://www.superprof.ca/uoft-computer-engineering-graduate-with-high-school-average-teaching-math-and-physics.html" target="_blank" rel="noopener"
-              >My Superprof profile</a
+              >Superprof profile</a
             >
           </p>
           <ol class="jobs">
@@ -400,10 +323,7 @@
               <div class="job-body">
                 <h3><a href="https://www.cibccm.com/" target="_blank" rel="noopener">CIBC Capital Markets</a></h3>
                 <p class="job-meta">Analyst, client data and automation · <span class="nowrap">May&ndash;Aug 2025</span></p>
-                <p>
-                  I built internal tools that took manual work off the client data team: an app that 100+ people use to
-                  sign off on compliance, and automatic tracking of client communications.
-                </p>
+                <p>Built a compliance sign-off app for 100+ people and automated client-communication tracking.</p>
               </div>
               <p class="job-stat"><span class="job-num">20,000+</span> client communications a year, tracked automatically</p>
             </li>
@@ -412,12 +332,9 @@
               <div class="job-body">
                 <h3><a href="https://www.npxinnovation.ca/" target="_blank" rel="noopener">Nuclear Promise X (NPX)</a></h3>
                 <p class="job-meta">Software engineering intern, PEY co-op · <span class="nowrap">May 2024&ndash;May 2025</span></p>
-                <p>
-                  A year at a nuclear-industry innovation company. I built a web app for quality-assurance checks and an
-                  invoice tool that now handles 80% of invoicing on its own.
-                </p>
+                <p>Built a quality-assurance web app and an invoice tool that handles 80% of invoicing.</p>
               </div>
-              <p class="job-stat"><span class="job-num">$200K</span> projected savings over four years from the QA app</p>
+              <p class="job-stat"><span class="job-num">$200K</span> projected savings from the QA app over four years</p>
             </li>
 
             <li class="job">
@@ -428,10 +345,7 @@
                   >
                 </h3>
                 <p class="job-meta">Director of Engineering · <span class="nowrap">May 2023&ndash;May 2024</span></p>
-                <p>
-                  I led engineering at an early-stage startup, helped win funding from Microsoft and UofT, and built the
-                  product-recommendation model behind its growth.
-                </p>
+                <p>Led engineering at an early-stage startup, won Microsoft and UofT funding, and built its recommendation model.</p>
               </div>
               <!-- TODO(matthew): this says +82% users; your résumé says "grew user acquisition by 50%".
                    Which is right? Update the number and caption to match. -->
@@ -443,10 +357,7 @@
                 <!-- questica.com now redirects to its parent company, Euna Solutions. -->
                 <h3><a href="https://www.questica.com/" target="_blank" rel="noopener">Questica</a></h3>
                 <p class="job-meta">Software engineering intern · <span class="nowrap">May&ndash;Aug 2022</span></p>
-                <p>
-                  My first internship. I built a dashboard that halved the time spent preparing data, and sped up report
-                  builds by 40%.
-                </p>
+                <p>Built a dashboard that halved data prep time, and sped up report builds by 40%.</p>
               </div>
               <p class="job-stat"><span class="job-num">2&times;</span> faster data preparation</p>
             </li>
@@ -460,16 +371,10 @@
           <div class="about-copy">
             <h2 id="about-title">About</h2>
             <p class="lead">
-              I graduated in Computer Engineering from the
-              <a href="https://www.ece.utoronto.ca/" target="_blank" rel="noopener">University of Toronto</a> in June
-              2026 (BASc, including a PEY co-op year), with certificates in
-              <strong>Engineering Business</strong> and <strong>Artificial Intelligence Engineering</strong>.
-            </p>
-            <p>
-              Most of what I&rsquo;ve shipped is tooling that takes manual work off people: Power Platform workflows at
-              CIBC, a QA app and an invoice manager at NPX, a .NET integration dashboard at Questica. On the ML side
-              I&rsquo;ve built a CNN recommender for a startup and a diffusion model for radio coverage. I also tutor
-              high school students in math and physics.
+              Computer Engineering,
+              <a href="https://www.ece.utoronto.ca/" target="_blank" rel="noopener">University of Toronto</a>, June 2026
+              (BASc with a PEY co-op year). Certificates in <strong>Engineering Business</strong> and
+              <strong>Artificial Intelligence Engineering</strong>.
             </p>
           </div>
           <!-- The one place skills are listed. -->
@@ -489,10 +394,6 @@
             <div>
               <dt>ML / data</dt>
               <dd>PyTorch, NumPy, Pandas, scikit-learn</dd>
-            </div>
-            <div>
-              <dt>Coursework</dt>
-              <dd>Computer Architecture, Operating Systems, Algorithms and Data Structures, Software Engineering</dd>
             </div>
           </dl>
         </div>
