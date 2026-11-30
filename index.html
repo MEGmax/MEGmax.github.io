@@ -105,20 +105,6 @@
           <h2 id="work-title">Selected work</h2>
 
           <article class="feature">
-            <!-- TODO(matthew): add the 4-panel comparison image at public/assets/img/project-capstone-compare.jpg
-                 (Blender scene → Sionna path loss → model path loss → error map), then swap it in for the
-                 <picture> below using this markup (set width/height to the image's real pixel size):
-            <picture class="feature-media">
-              <img
-                src="/assets/img/project-capstone-compare.jpg"
-                alt="One test scene in four panels: the 3D city block built in Blender, the path-loss map from Sionna ray tracing, the path-loss map predicted by our model, and the error between the two maps"
-                loading="lazy"
-                decoding="async"
-                width="WIDTH"
-                height="HEIGHT"
-              />
-            </picture>
-            -->
             <picture class="feature-media">
               <source type="image/avif" srcset="/assets/img/project-capstone-500.avif" />
               <source type="image/webp" srcset="/assets/img/project-capstone-500.webp" />
@@ -154,6 +140,56 @@
                 >
                 -->
               </p>
+            </div>
+            <!-- From the design-fair poster. TODO(matthew): add the Sionna ray-traced map for the same scene
+                 to show next to the error map. -->
+            <div class="feature-figs">
+              <figure>
+                <img
+                  src="/assets/img/project-capstone-scene.webp"
+                  alt="A 3D city block of box-shaped buildings modelled in Blender"
+                  loading="lazy"
+                  decoding="async"
+                  width="748"
+                  height="561"
+                />
+                <figcaption>1 · City block built in Blender</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/assets/img/project-capstone-input.webp"
+                  alt="Model input for a test scene: distance from the transmitter as a colour gradient, with building outlines on top"
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="600"
+                />
+                <figcaption>2 · What the model sees</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/assets/img/project-capstone-error.webp"
+                  alt="Error map for a test scene: the difference between the predicted and ray-traced signal, on a scale of minus 40 to plus 40 dB"
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="600"
+                />
+                <figcaption>3 · Error vs. ray tracing</figcaption>
+              </figure>
+              <figure class="fig-wide">
+                <a href="/assets/img/project-capstone-diagram.webp" target="_blank" rel="noopener">
+                  <img
+                    src="/assets/img/project-capstone-diagram.webp"
+                    alt="System diagram: the city geometry goes to Sionna, which simulates radio maps for training, and to feature engineering, which builds the model inputs. Both feed a diffusion neural network that outputs coverage maps and signal-strength predictions."
+                    loading="lazy"
+                    decoding="async"
+                    width="894"
+                    height="682"
+                  />
+                </a>
+                <figcaption>How it fits together (opens full size)</figcaption>
+              </figure>
             </div>
           </article>
 

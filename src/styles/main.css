@@ -527,6 +527,42 @@ html[data-scene='webgl'] .scene {
     object-fit: cover;
   }
 }
+/* Capstone poster figures: a row under the card, spanning both columns. */
+.feature-figs {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 10px;
+}
+.feature-figs figure {
+  margin: 0;
+}
+.feature-figs img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: #fff;
+}
+.feature-figs figcaption {
+  margin-top: 8px;
+  font-size: var(--step-sm);
+  color: var(--c-muted);
+}
+.feature-figs .fig-wide {
+  grid-column: 1 / -1;
+  max-width: 640px;
+}
+@media (max-width: 599px) {
+  .feature-figs figcaption {
+    font-size: 0.8125rem;
+  }
+}
+@media (min-width: 900px) {
+  .feature-figs {
+    gap: 24px;
+  }
+}
 .feature-lede {
   max-width: 58ch;
   margin-top: 0.75rem;
