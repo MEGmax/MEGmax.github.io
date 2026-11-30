@@ -68,88 +68,51 @@ for (const track of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   update();
 }
 
-// ---- Scroll-driven cards --------------------------------------------------------------
-// Scrolling the page drives a card: either steps a carousel through its images
-// (data-scrolly="<carousel id>") or plays a demo as a sequence of frames (data-scrolly="scrub").
-// Nothing is pinned: progress follows the picture moving up the screen as the page scrolls
-// normally. Off with reduced motion: carousels keep their arrows, demos show a still.
-for (const card of document.querySelectorAll<HTMLElement>('[data-scrolly]')) {
-  const mode = card.dataset.scrolly ?? '';
-  const media = mode === 'scrub' ? card?.querySelector<HTMLElement>('[data-frames]') : document.getElementById(mode);
-  if (!media) continue;
+// ---- Demo loops ------------------------------------------------------------------------
+// A demo is a sequence of frames (data-frames) that loops on its own while it is on screen
+// and pauses when it isn't. With reduced motion it stays on a still frame.
+for (const media of document.querySelectorAll<HTMLElement>('[data-frames]')) {
+  const img = media.querySelector('img')!;
+  const base = media.dataset.frames!;
+  const count = Number(media.dataset.count);
+  const still = Number(media.dataset.still ?? 0);
+  const fps = Number(media.dataset.fps ?? 12);
+  const url = (i: number) => `${base}${String(i).padStart(3, '0')}.webp`;
+  const frames: HTMLImageElement[] = [];
+  let current = still;
+  let visible = false;
+  let timer = 0;
 
-  let show: (p: number) => void;
-  let reset = () => {};
-  if (mode === 'scrub') {
-    const img = media.querySelector('img')!;
-    const base = media.dataset.frames!;
-    const count = Number(media.dataset.count);
-    const still = Number(media.dataset.still ?? 0);
-    const url = (i: number) => `${base}${String(i).padStart(3, '0')}.webp`;
-    const frames: HTMLImageElement[] = [];
-    let current = still;
-    // Fetch the frames once the card is about a screen away.
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting || frames.length || reduceMotion.matches) return;
-        io.disconnect();
-        for (let i = 0; i < count; i++) {
-          const f = new Image();
-          f.decoding = 'async';
-          f.src = url(i);
-          frames.push(f);
-        }
-      },
-      { rootMargin: '100% 0px' },
-    );
-    io.observe(card);
-    show = (p) => {
-      const i = Math.round(p * (count - 1));
-      if (i === current || !frames[i]?.complete) return;
-      current = i;
-      img.src = frames[i].src;
-    };
-    reset = () => {
-      if (reduceMotion.matches) {
-        current = still;
-        img.src = url(still);
-      }
-    };
-  } else {
-    const items = media.children.length;
-    let last = -1;
-    show = (p) => {
-      const i = Math.min(items - 1, Math.floor(p * items));
-      if (i === last) return;
-      last = i;
-      media.scrollTo({ left: i * media.clientWidth, behavior: 'smooth' });
-    };
-    reset = () => (last = -1);
-  }
-
-  // From when the picture's top is 90% down the screen until it reaches the top.
-  const progress = () => (innerHeight * 0.9 - media.getBoundingClientRect().top) / (innerHeight * 0.9);
-  let queued = false;
-  const tick = () => {
-    queued = false;
-    if (!reduceMotion.matches) show(Math.min(1, Math.max(0, progress())));
+  const step = () => {
+    const next = (current + 1) % count;
+    if (!frames[next]?.complete) return; // wait for it to load rather than skip ahead
+    current = next;
+    img.src = frames[next].src;
   };
-  const setMode = () => {
-    reset();
-    tick();
-  };
-  addEventListener(
-    'scroll',
-    () => {
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(tick);
+  const sync = () => {
+    clearInterval(timer);
+    timer = 0;
+    if (reduceMotion.matches) {
+      current = still;
+      img.src = url(still);
+      return;
+    }
+    if (!visible) return;
+    if (!frames.length) {
+      for (let i = 0; i < count; i++) {
+        const f = new Image();
+        f.decoding = 'async';
+        f.src = url(i);
+        frames.push(f);
       }
-    },
-    { passive: true },
-  );
-  reduceMotion.addEventListener('change', setMode);
-  setMode();
+    }
+    timer = window.setInterval(step, 1000 / fps);
+  };
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    sync();
+  }).observe(media);
+  reduceMotion.addEventListener('change', sync);
 }
 
 // ---- Hero signal field ----------------------------------------------------------
