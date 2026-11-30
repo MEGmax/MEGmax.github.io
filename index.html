@@ -105,30 +105,62 @@
           <h2 id="work-title">Selected work</h2>
 
           <article class="feature">
-            <picture class="feature-media">
-              <source type="image/avif" srcset="/assets/img/project-capstone-500.avif" />
-              <source type="image/webp" srcset="/assets/img/project-capstone-500.webp" />
-              <img
-                src="/assets/img/project-capstone.jpg"
-                alt="Path-loss map predicted by the model for a simulated city block, transmitter at the centre"
-                loading="lazy"
-                decoding="async"
-                width="500"
-                height="500"
-              />
-            </picture>
+            <!-- Images from the design-fair poster. TODO(matthew): add the Sionna ray-traced map for a test
+                 scene as another slide, next to the error map. -->
+            <div class="feature-media gallery">
+              <ul id="capstone-slides" class="gallery-track" tabindex="0" aria-label="Capstone images" data-carousel data-notes="capstone-notes">
+                <li class="slide" aria-label="1 of 5: Predicted coverage">
+                  <picture><source type="image/avif" srcset="/assets/img/project-capstone-500.avif" /><source type="image/webp" srcset="/assets/img/project-capstone-500.webp" /><img src="/assets/img/project-capstone.jpg" alt="Path-loss map predicted by the model for a city block it never saw in training, transmitter at the centre" decoding="async" width="500" height="500" /></picture>
+                </li>
+                <li class="slide" aria-label="2 of 5: The scenes">
+                  <img src="/assets/img/project-capstone-scene.webp" alt="A 3D city block of box-shaped buildings modelled in Blender" loading="lazy" decoding="async" width="748" height="561" />
+                </li>
+                <li class="slide" aria-label="3 of 5: What the model sees">
+                  <img src="/assets/img/project-capstone-input.webp" alt="Model input for a test scene: distance from the transmitter as a colour gradient, with building outlines on top" loading="lazy" decoding="async" width="800" height="600" />
+                </li>
+                <li class="slide" aria-label="4 of 5: How close it gets">
+                  <img src="/assets/img/project-capstone-error.webp" alt="Error map for a test scene: the difference between the predicted and ray-traced signal, on a scale of minus 40 to plus 40 dB" loading="lazy" decoding="async" width="800" height="600" />
+                </li>
+                <li class="slide" aria-label="5 of 5: How it fits together">
+                  <a href="/assets/img/project-capstone-diagram.webp" target="_blank" rel="noopener"><img src="/assets/img/project-capstone-diagram.webp" alt="System diagram: the city geometry goes to Sionna, which simulates radio maps for training, and to feature engineering, which builds the model inputs. Both feed a diffusion neural network that outputs coverage maps and signal-strength predictions." loading="lazy" decoding="async" width="894" height="682" /><span class="visually-hidden"> (opens full size)</span></a>
+                </li>
+              </ul>
+              <div class="gallery-nav" data-carousel-nav hidden>
+                <button class="carousel-btn" type="button" data-dir="-1" aria-controls="capstone-slides" aria-label="Previous image">&larr;</button>
+                <p class="gallery-count" data-carousel-count aria-hidden="true">1 / 5</p>
+                <button class="carousel-btn" type="button" data-dir="1" aria-controls="capstone-slides" aria-label="Next image">&rarr;</button>
+              </div>
+            </div>
             <div class="feature-body">
-              <p class="eyebrow">Capstone · ECE496 · team of four, supervised by Prof. Costas Sarris</p>
               <h3>Real-time radio coverage prediction</h3>
               <p class="feature-lede">
                 A model that maps where a wireless signal will reach, at least 10&times; faster than ray-tracing
                 simulation.
               </p>
-              <ul>
-                <li>~30&nbsp;s per map on a MacBook Air M4 with no GPU (~1&nbsp;s expected on a GPU).</li>
-                <li>6.09&nbsp;dB mean error, 2.09&nbsp;dB median, on 4 city scenes it never saw in training.</li>
-                <li>My part: the U-Net diffusion model, data loaders, tuning and inference scripts.</li>
-              </ul>
+              <!-- One note per image; the script shows the one matching the current slide. -->
+              <div id="capstone-notes" class="slide-notes" aria-live="polite">
+                <div class="slide-note" data-note="0">
+                  <p class="slide-note-title">Predicted coverage</p>
+                  <p>The model&rsquo;s map for a city block it never saw in training. It takes about 30&nbsp;seconds on a MacBook Air M4 with no GPU. Sionna ray tracing needs an NVIDIA GPU to be fast.</p>
+                </div>
+                <div class="slide-note" data-note="1">
+                  <p class="slide-note-title">The scenes</p>
+                  <p>We built our own data: city blocks modelled in Blender, each simulated with Sionna ray tracing to get the true signal map. 46 scenes for training, 4 held back for testing.</p>
+                </div>
+                <div class="slide-note" data-note="2">
+                  <p class="slide-note-title">What the model sees</p>
+                  <p>Distance from the transmitter, with building heights marked as contours. A diffusion U-Net turns this into a coverage map in 100 steps.</p>
+                </div>
+                <div class="slide-note" data-note="3">
+                  <p class="slide-note-title">How close it gets</p>
+                  <p>Prediction minus ray tracing for one test scene. Across the 4 unseen scenes: 6.09&nbsp;dB mean error, 2.09&nbsp;dB median, and 0.79 correlation with ray tracing.</p>
+                </div>
+                <div class="slide-note" data-note="4">
+                  <p class="slide-note-title">How it fits together</p>
+                  <p>Sionna makes the training maps, feature engineering builds the inputs, and the diffusion network outputs coverage maps. Next: more scenes, 500 diffusion steps and real city data.</p>
+                </div>
+              </div>
+              <p class="slide-role">My part, on a team of four: the diffusion model, data loaders, tuning and inference scripts.</p>
               <p class="stack">Python · PyTorch · Sionna RT · Blender · Diffusion U-Net</p>
               <p class="links">
                 <a href="https://github.com/MEGmax/nn-propagation-model-for-urban-areas" target="_blank" rel="noopener"
@@ -140,56 +172,6 @@
                 >
                 -->
               </p>
-            </div>
-            <!-- From the design-fair poster. TODO(matthew): add the Sionna ray-traced map for the same scene
-                 to show next to the error map. -->
-            <div class="feature-figs">
-              <figure>
-                <img
-                  src="/assets/img/project-capstone-scene.webp"
-                  alt="A 3D city block of box-shaped buildings modelled in Blender"
-                  loading="lazy"
-                  decoding="async"
-                  width="748"
-                  height="561"
-                />
-                <figcaption>1 · City block built in Blender</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="/assets/img/project-capstone-input.webp"
-                  alt="Model input for a test scene: distance from the transmitter as a colour gradient, with building outlines on top"
-                  loading="lazy"
-                  decoding="async"
-                  width="800"
-                  height="600"
-                />
-                <figcaption>2 · What the model sees</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="/assets/img/project-capstone-error.webp"
-                  alt="Error map for a test scene: the difference between the predicted and ray-traced signal, on a scale of minus 40 to plus 40 dB"
-                  loading="lazy"
-                  decoding="async"
-                  width="800"
-                  height="600"
-                />
-                <figcaption>3 · Error vs. ray tracing</figcaption>
-              </figure>
-              <figure class="fig-wide">
-                <a href="/assets/img/project-capstone-diagram.webp" target="_blank" rel="noopener">
-                  <img
-                    src="/assets/img/project-capstone-diagram.webp"
-                    alt="System diagram: the city geometry goes to Sionna, which simulates radio maps for training, and to feature engineering, which builds the model inputs. Both feed a diffusion neural network that outputs coverage maps and signal-strength predictions."
-                    loading="lazy"
-                    decoding="async"
-                    width="894"
-                    height="682"
-                  />
-                </a>
-                <figcaption>How it fits together (opens full size)</figcaption>
-              </figure>
             </div>
           </article>
 

@@ -55,24 +55,41 @@ if (demos.length) {
   reduceMotion.addEventListener('change', syncDemos);
 }
 
-// ---- More-projects carousel -------------------------------------------------------
-// Native horizontal scroll with snap; the buttons just scroll by one card.
-const track = document.querySelector<HTMLElement>('[data-carousel]');
-const nav = document.querySelector<HTMLElement>('[data-carousel-nav]');
-if (track && nav) {
-  const [prev, next] = nav.querySelectorAll<HTMLButtonElement>('button');
+// ---- Carousels ---------------------------------------------------------------------
+// Native horizontal scroll with snap. Arrow buttons scroll by one item; an optional counter
+// and set of notes (data-notes) follow whichever item is in view.
+for (const track of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+  const prev = document.querySelector<HTMLButtonElement>(`[aria-controls="${track.id}"][data-dir="-1"]`);
+  const next = document.querySelector<HTMLButtonElement>(`[aria-controls="${track.id}"][data-dir="1"]`);
+  const nav = prev?.closest<HTMLElement>('[data-carousel-nav]');
+  const count = nav?.querySelector<HTMLElement>('[data-carousel-count]');
+  const notesBox = track.dataset.notes ? document.getElementById(track.dataset.notes) : null;
+  const notes = notesBox ? [...notesBox.querySelectorAll<HTMLElement>('[data-note]')] : [];
+  const items = track.children.length;
+  track.dataset.ready = '';
+  if (notesBox) notesBox.dataset.synced = '';
+
+  const step = () => {
+    const first = track.firstElementChild as HTMLElement | null;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return first ? first.getBoundingClientRect().width + gap : track.clientWidth;
+  };
+  let active = -1;
   const update = () => {
     const max = track.scrollWidth - track.clientWidth;
-    nav.hidden = max <= 1;
-    prev.disabled = track.scrollLeft <= 1;
-    next.disabled = track.scrollLeft >= max - 1;
+    if (nav) nav.hidden = max <= 1;
+    if (prev) prev.disabled = track.scrollLeft <= 1;
+    if (next) next.disabled = track.scrollLeft >= max - 1;
+    const i = Math.min(items - 1, Math.round(track.scrollLeft / step()));
+    if (i === active) return;
+    active = i;
+    if (count) count.textContent = `${i + 1} / ${items}`;
+    notes.forEach((n, j) => n.toggleAttribute('data-active', j === i));
   };
   for (const btn of [prev, next]) {
-    btn.addEventListener('click', () => {
-      const card = track.querySelector('li');
-      const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
-      track.scrollBy({ left: Number(btn.dataset.dir) * step, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-    });
+    btn?.addEventListener('click', () =>
+      track.scrollBy({ left: Number(btn.dataset.dir) * step(), behavior: reduceMotion.matches ? 'auto' : 'smooth' }),
+    );
   }
   track.addEventListener('scroll', update, { passive: true });
   new ResizeObserver(update).observe(track);

@@ -520,48 +520,96 @@ html[data-scene='webgl'] .scene {
   border-radius: var(--radius);
   background: var(--c-surface);
 }
-/* Phones: crop the square capstone map so the text starts sooner. */
-@media (max-width: 899px) {
-  .feature:first-of-type .feature-media img {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-}
-/* Capstone poster figures: a row under the card, spanning both columns. */
-.feature-figs {
-  grid-column: 1 / -1;
+/* Image carousel inside a card (capstone): one image per view, swipe or arrows. */
+.gallery-track {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 10px;
-}
-.feature-figs figure {
-  margin: 0;
-}
-.feature-figs img {
-  display: block;
-  width: 100%;
-  height: auto;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
   border-radius: var(--radius);
-  background: #fff;
 }
-.feature-figs figcaption {
-  margin-top: 8px;
+.gallery-track[data-ready] {
+  scrollbar-width: none;
+}
+.gallery-track[data-ready]::-webkit-scrollbar {
+  display: none;
+}
+.gallery-track:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 4px;
+}
+.slide {
+  position: relative; /* keeps visually-hidden text inside the scroller */
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #fff;
+  scroll-snap-align: start;
+}
+.slide picture,
+.slide a {
+  display: block;
+  height: 100%;
+}
+.feature-media .slide img {
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+}
+.slide:first-child {
+  background: var(--c-surface);
+}
+.feature-media .slide:first-child img {
+  object-fit: cover;
+}
+.gallery-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.gallery-nav[hidden] {
+  display: none;
+}
+.gallery-count {
+  min-width: 3.5em;
+  text-align: center;
   font-size: var(--step-sm);
   color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
 }
-.feature-figs .fig-wide {
-  grid-column: 1 / -1;
-  max-width: 640px;
+/* Notes for each image. Once synced, they share one grid cell so swapping never moves the layout. */
+.slide-notes {
+  display: grid;
+  gap: 1rem;
+  max-width: 58ch;
+  margin-top: 1rem;
 }
-@media (max-width: 599px) {
-  .feature-figs figcaption {
-    font-size: 0.8125rem;
-  }
+.slide-notes[data-synced] .slide-note {
+  grid-area: 1 / 1;
 }
-@media (min-width: 900px) {
-  .feature-figs {
-    gap: 24px;
-  }
+.slide-notes[data-synced] .slide-note:not([data-active]) {
+  visibility: hidden;
+}
+.slide-note-title {
+  font-size: var(--step-sm);
+  font-weight: 700;
+  color: var(--c-accent);
+}
+.slide-note p:not(.slide-note-title) {
+  margin-top: 0.25rem;
+  color: var(--c-muted);
+}
+.slide-role {
+  margin-top: 1rem;
+  max-width: 58ch;
+  font-size: var(--step-sm);
+  color: var(--c-muted);
 }
 .feature-lede {
   max-width: 58ch;
@@ -578,10 +626,6 @@ html[data-scene='webgl'] .scene {
   }
   .feature:nth-of-type(even) .feature-media {
     order: 2;
-  }
-  /* The capstone map is square: keep it from towering over its text. */
-  .feature:first-of-type .feature-media img {
-    max-width: 440px;
   }
 }
 
