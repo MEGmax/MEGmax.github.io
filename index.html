@@ -223,36 +223,55 @@
               <ul>
                 <li>
                   We benchmarked about 11 routing approaches (greedy, genetic, branch-and-cut and several
-                  simulated-annealing variants), with automated nightly runs on 40 lab machines.
+                  simulated-annealing variants). A script compiled each solver, ran it 1,000 times and graphed the
+                  scores, every night across 40 lab machines, and logged the score of every commit so we could submit
+                  the best version.
+                </li>
+                <li>
+                  Testing also killed ideas early: straight-line distance predicted travel time well in Toronto
+                  (r&sup2;&nbsp;=&nbsp;0.91) but not in London (0.62), where trips of the same distance varied by up to
+                  300%.
                 </li>
                 <!-- TODO(matthew): confirm how many teams were in the class. The old résumé said "2nd of 100+";
                      add the count back here if it's right. -->
                 <li>Simulated annealing with shift and reversal moves placed 2nd in the class, 2.6% behind first.</li>
                 <li>
-                  Also has colour-blind and night modes, fuzzy street search, a GPT-3 help assistant, live weather, QR
-                  codes that send directions to your phone, and multithreaded loading.
+                  Also has colour-blind and night modes, keyboard navigation, fuzzy street search, a GPT-3 help
+                  assistant, live weather, QR codes that send directions to your phone, and multithreaded loading with a
+                  progress bar.
                 </li>
               </ul>
               <p class="stack">C++ · private repo</p>
+              <p class="links">
+                <a href="https://docs.google.com/presentation/d/1hwzLYkLItXiVcDTan4sXuOhD5XGmFZFGspzRg0L-M2w/edit?usp=sharing" target="_blank" rel="noopener"
+                  >Slides<span class="visually-hidden">: Graphical Information System</span></a
+                >
+              </p>
             </div>
           </article>
 
           <article class="feature">
             <div class="feature-media">
-              <!-- TODO(matthew): add a short looping demo at public/assets/media/task-app-demo.mp4 (muted, a few seconds)
-                   and a poster frame at public/assets/img/project-task-app-poster.jpg, then replace the placeholder
-                   below with (set width/height to the video's real pixel size):
-              <video autoplay muted loop playsinline preload="metadata" poster="/assets/img/project-task-app-poster.jpg"
-                width="WIDTH" height="HEIGHT" aria-label="Demo of the task app: adding a friend, sharing a task group and levelling up">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="/assets/img/project-task-app-poster.webp"
+                width="960"
+                height="540"
+                aria-label="MEARN demo: completing a task raises the completed count from 13 to 14 and the pet's happiness score from 9 to 9.3"
+              >
                 <source src="/assets/media/task-app-demo.mp4" type="video/mp4" />
               </video>
-                   A GIF works too, as an <img> with the same alt text, but an MP4 is far smaller. -->
-              <div class="media-placeholder"><p>Demo coming soon</p></div>
             </div>
             <div class="feature-body">
               <p class="eyebrow">Sep&ndash;Dec 2025</p>
-              <h3>Gamified task management app</h3>
-              <p class="feature-lede">A task app with friends, shared task groups and levelling.</p>
+              <h3>MEARN: gamified task app</h3>
+              <p class="feature-lede">
+                A task app with friends, shared task groups and levelling. Everyone has a Tamagotchi-style pet whose
+                happiness goes up as they finish tasks, and you can see how your friends&rsquo; pets are doing.
+              </p>
               <ul>
                 <li>
                   I built the REST API routes and a normalized PostgreSQL schema for accounts, friend requests and
@@ -264,7 +283,7 @@
               <!-- TODO(matthew): add the repo link, then uncomment:
               <p class="links">
                 <a href="REPO_URL" target="_blank" rel="noopener"
-                  >Source<span class="visually-hidden">: gamified task management app</span></a
+                  >Source<span class="visually-hidden">: MEARN task app</span></a
                 >
               </p>
               -->
@@ -274,9 +293,9 @@
           <article class="feature">
             <div class="feature-media">
               <!-- TODO(matthew): add a short looping demo at public/assets/media/ramuri-demo.mp4 (muted, a few seconds)
-                   and a poster frame at public/assets/img/project-ramuri-poster.jpg, then replace the placeholder
+                   and a poster frame at public/assets/img/project-ramuri-poster.webp, then replace the placeholder
                    below with (set width/height to the video's real pixel size):
-              <video autoplay muted loop playsinline preload="metadata" poster="/assets/img/project-ramuri-poster.jpg"
+              <video muted loop playsinline preload="none" poster="/assets/img/project-ramuri-poster.webp"
                 width="WIDTH" height="HEIGHT" aria-label="Demo of the Ramuri extension: a brand's ethical rating and recommended alternatives on a product page">
                 <source src="/assets/media/ramuri-demo.mp4" type="video/mp4" />
               </video>
@@ -288,14 +307,22 @@
               <h3>Ramuri: ethical-shopping Chrome extension</h3>
               <p class="feature-lede">
                 A browser extension that rates brands on their ethical impact and recommends alternatives from partner
-                brands. We shipped several versions to the Chrome Web Store.
+                brands.
               </p>
               <ul>
                 <li>
-                  I built the recommendations menu on product pages, and the scraping that pulls product titles, images
-                  and brands from about 100 retailers.
+                  I built the recommendations menu that opens on product pages, from our UI designer&rsquo;s Figma
+                  design, and led the AlexNet-based visual-similarity model meant to fill it with similar products.
                 </li>
-                <li>I led the AlexNet-based visual-similarity model behind the recommendations.</li>
+                <li>
+                  I wrote the scraping that pulls brand names, product titles and images from about 100 retailers, and
+                  kept a sheet of how each brand is scraped so future bugs are easier to trace.
+                </li>
+                <li>
+                  I tested and shipped several versions to the Chrome Web Store, and fixed bugs, including one that sent
+                  people to a &ldquo;Thank you for downloading Ramuri&rdquo; page long after they&rsquo;d installed it.
+                </li>
+                <li>I also started building out the company website from Figma designs, and documented and cleaned up the codebase.</li>
               </ul>
               <p class="stack">JavaScript · Chrome Extensions · web scraping · PyTorch (CNN)</p>
             </div>

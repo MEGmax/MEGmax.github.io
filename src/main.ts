@@ -28,20 +28,32 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
 }
 
 // ---- Project demo videos -----------------------------------------------------------
-// Looping demos autoplay muted; with reduced motion they stay paused and get controls.
+// Muted loops that play only while on screen, and load nothing until then. With reduced
+// motion they stay on the poster frame and get controls instead.
+const demos = [...document.querySelectorAll<HTMLVideoElement>('.feature-media video')];
+const onScreen = new Set<HTMLVideoElement>();
 function syncDemos() {
-  for (const v of document.querySelectorAll<HTMLVideoElement>('.feature-media video')) {
-    if (reduceMotion.matches) {
-      v.pause();
-      v.controls = true;
-    } else {
-      v.controls = false;
-      v.play().catch(() => (v.controls = true));
-    }
+  for (const v of demos) {
+    v.controls = reduceMotion.matches;
+    if (!reduceMotion.matches && onScreen.has(v)) v.play().catch(() => (v.controls = true));
+    else v.pause();
   }
 }
-syncDemos();
-reduceMotion.addEventListener('change', syncDemos);
+if (demos.length) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) onScreen.add(v);
+        else onScreen.delete(v);
+      }
+      syncDemos();
+    },
+    { threshold: 0.25 },
+  );
+  demos.forEach((v) => io.observe(v));
+  reduceMotion.addEventListener('change', syncDemos);
+}
 
 // ---- Hero signal field ----------------------------------------------------------
 // The hero is plain HTML/CSS over a static image of the field, so it paints
