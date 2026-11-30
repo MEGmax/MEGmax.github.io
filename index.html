@@ -232,6 +232,70 @@
             </div>
           </article>
 
+          <article class="feature">
+            <div class="feature-media">
+              <!-- TODO(matthew): add a short looping demo at public/assets/media/task-app-demo.mp4 (muted, a few seconds)
+                   and a poster frame at public/assets/img/project-task-app-poster.jpg, then replace the placeholder
+                   below with (set width/height to the video's real pixel size):
+              <video autoplay muted loop playsinline preload="metadata" poster="/assets/img/project-task-app-poster.jpg"
+                width="WIDTH" height="HEIGHT" aria-label="Demo of the task app: adding a friend, sharing a task group and levelling up">
+                <source src="/assets/media/task-app-demo.mp4" type="video/mp4" />
+              </video>
+                   A GIF works too, as an <img> with the same alt text, but an MP4 is far smaller. -->
+              <div class="media-placeholder"><p>Demo coming soon</p></div>
+            </div>
+            <div class="feature-body">
+              <p class="eyebrow">Sep&ndash;Dec 2025</p>
+              <h3>Gamified task management app</h3>
+              <p class="feature-lede">A task app with friends, shared task groups and levelling.</p>
+              <ul>
+                <li>
+                  I built the REST API routes and a normalized PostgreSQL schema for accounts, friend requests and
+                  groups.
+                </li>
+                <li>I split the logic into services tested with Jest, and containerized the dev setup with Docker Compose.</li>
+              </ul>
+              <p class="stack">Next.js · TypeScript · PostgreSQL · Docker · Jest</p>
+              <!-- TODO(matthew): add the repo link, then uncomment:
+              <p class="links">
+                <a href="REPO_URL" target="_blank" rel="noopener"
+                  >Source<span class="visually-hidden">: gamified task management app</span></a
+                >
+              </p>
+              -->
+            </div>
+          </article>
+
+          <article class="feature">
+            <div class="feature-media">
+              <!-- TODO(matthew): add a short looping demo at public/assets/media/ramuri-demo.mp4 (muted, a few seconds)
+                   and a poster frame at public/assets/img/project-ramuri-poster.jpg, then replace the placeholder
+                   below with (set width/height to the video's real pixel size):
+              <video autoplay muted loop playsinline preload="metadata" poster="/assets/img/project-ramuri-poster.jpg"
+                width="WIDTH" height="HEIGHT" aria-label="Demo of the Ramuri extension: a brand's ethical rating and recommended alternatives on a product page">
+                <source src="/assets/media/ramuri-demo.mp4" type="video/mp4" />
+              </video>
+                   A GIF works too, as an <img> with the same alt text, but an MP4 is far smaller. -->
+              <div class="media-placeholder"><p>Demo coming soon</p></div>
+            </div>
+            <div class="feature-body">
+              <p class="eyebrow">Ramuri Science · 2023&ndash;24</p>
+              <h3>Ramuri: ethical-shopping Chrome extension</h3>
+              <p class="feature-lede">
+                A browser extension that rates brands on their ethical impact and recommends alternatives from partner
+                brands. We shipped several versions to the Chrome Web Store.
+              </p>
+              <ul>
+                <li>
+                  I built the recommendations menu on product pages, and the scraping that pulls product titles, images
+                  and brands from about 100 retailers.
+                </li>
+                <li>I led the AlexNet-based visual-similarity model behind the recommendations.</li>
+              </ul>
+              <p class="stack">JavaScript · Chrome Extensions · web scraping · PyTorch (CNN)</p>
+            </div>
+          </article>
+
           <h3 class="minor-title">Smaller builds</h3>
           <ul class="minor">
             <li>
@@ -251,6 +315,39 @@
               </p>
               <p class="stack">Python</p>
             </li>
+            <li>
+              <h4>Toronto temperature forecasting</h4>
+              <p>
+                An LSTM that predicts the next hour&rsquo;s temperature from the previous 4 hours of six weather
+                variables. Trained on 2015&ndash;2017 hourly data from a Toronto station (Government of Canada), tested on
+                all of 2018 (8,000+ hours) and compared against a VARMAX baseline.
+              </p>
+              <p class="stack">APS360 · 2023 · Python · Keras/TensorFlow · Pandas · scikit-learn</p>
+            </li>
+            <li>
+              <h4>CPU architecture simulators</h4>
+              <p>
+                Extended a cycle-level processor simulator with a Tomasulo out-of-order pipeline, two-level branch
+                predictors and cache prefetchers (including next-line), checked with custom microbenchmarks on
+                SPEC-style workloads.
+              </p>
+              <p class="stack">ECE552 · 2025 · C</p>
+            </li>
+            <!-- TODO(matthew): add the link to your merged Lichess pull request, then uncomment this card:
+            <li>
+              <h4>Open source: Lichess</h4>
+              <p>
+                Contributed to lichess-org/lila, the open-source chess server (Scala/Play backend, TypeScript
+                frontend).
+              </p>
+              <p class="stack">ECE444 · Scala · TypeScript</p>
+              <p class="links">
+                <a href="PR_URL" target="_blank" rel="noopener"
+                  >Pull request<span class="visually-hidden">: Lichess contribution</span></a
+                >
+              </p>
+            </li>
+            -->
           </ul>
         </div>
       </section>

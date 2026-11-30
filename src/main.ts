@@ -27,6 +27,22 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
   });
 }
 
+// ---- Project demo videos -----------------------------------------------------------
+// Looping demos autoplay muted; with reduced motion they stay paused and get controls.
+function syncDemos() {
+  for (const v of document.querySelectorAll<HTMLVideoElement>('.feature-media video')) {
+    if (reduceMotion.matches) {
+      v.pause();
+      v.controls = true;
+    } else {
+      v.controls = false;
+      v.play().catch(() => (v.controls = true));
+    }
+  }
+}
+syncDemos();
+reduceMotion.addEventListener('change', syncDemos);
+
 // ---- Hero signal field ----------------------------------------------------------
 // The hero is plain HTML/CSS over a static image of the field, so it paints
 // immediately. Three.js and the shaders are a separate chunk, fetched once the

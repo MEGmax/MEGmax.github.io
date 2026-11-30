@@ -512,7 +512,8 @@ html[data-scene='webgl'] .scene {
 .feature + .feature {
   margin-top: clamp(64px, 9vw, 112px);
 }
-.feature-media img {
+.feature-media img,
+.feature-media video {
   display: block;
   width: 100%;
   height: auto;
