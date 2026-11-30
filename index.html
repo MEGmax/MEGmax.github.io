@@ -104,9 +104,7 @@
         <div class="container">
           <h2 id="work-title">Selected work</h2>
 
-          <!-- On larger screens the capstone card pins while you scroll, stepping through its images. -->
-          <div class="scrolly" data-scrolly="capstone-slides">
-          <article class="feature">
+          <article class="feature" data-scrolly="capstone-slides">
             <!-- Images from the design-fair poster. TODO(matthew): add the Sionna ray-traced map for a test
                  scene as another slide, next to the error map. -->
             <div class="feature-media gallery">
@@ -175,11 +173,8 @@
               </p>
             </div>
           </article>
-          </div>
 
-          <!-- Scrolling plays the demo (frames from the screen recording), pinned on larger screens. -->
-          <div class="scrolly" data-scrolly="scrub" style="--scroll-room: 200vh">
-          <article class="feature feature-flip feature-wide">
+          <article class="feature feature-flip feature-wide" data-scrolly="scrub">
             <div class="feature-media scrub" data-frames="/assets/media/mearn/" data-count="90" data-still="72">
               <img
                 src="/assets/media/mearn/072.webp"
@@ -205,11 +200,8 @@
               </p>
             </div>
           </article>
-          </div>
 
-          <!-- Scrolling plays the homepage race (frames captured from the live site). -->
-          <div class="scrolly" data-scrolly="scrub" style="--scroll-room: 120vh">
-          <article class="feature feature-wide">
+          <article class="feature feature-wide" data-scrolly="scrub">
             <div class="feature-media scrub" data-frames="/assets/media/kart/" data-count="97" data-still="30">
               <img
                 src="/assets/media/kart/030.webp"
@@ -235,7 +227,6 @@
               </p>
             </div>
           </article>
-          </div>
 
           <div class="more-head">
             <h3 id="more-title" class="minor-title">More projects</h3>

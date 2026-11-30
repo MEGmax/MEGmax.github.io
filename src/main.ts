@@ -71,15 +71,12 @@ for (const track of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
 // ---- Scroll-driven cards --------------------------------------------------------------
 // Scrolling the page drives a card: either steps a carousel through its images
 // (data-scrolly="<carousel id>") or plays a demo as a sequence of frames (data-scrolly="scrub").
-// On large screens the card is pinned (.scrolly.is-pinned); on phones it follows the picture
-// moving up the screen. Off with reduced motion: carousels keep their arrows, demos show a still.
-const pinQuery = matchMedia('(min-width: 900px) and (min-height: 640px)');
-
-for (const wrap of document.querySelectorAll<HTMLElement>('[data-scrolly]')) {
-  const card = wrap.firstElementChild as HTMLElement | null;
-  const mode = wrap.dataset.scrolly ?? '';
+// Nothing is pinned: progress follows the picture moving up the screen as the page scrolls
+// normally. Off with reduced motion: carousels keep their arrows, demos show a still.
+for (const card of document.querySelectorAll<HTMLElement>('[data-scrolly]')) {
+  const mode = card.dataset.scrolly ?? '';
   const media = mode === 'scrub' ? card?.querySelector<HTMLElement>('[data-frames]') : document.getElementById(mode);
-  if (!card || !media) continue;
+  if (!media) continue;
 
   let show: (p: number) => void;
   let reset = () => {};
@@ -105,7 +102,7 @@ for (const wrap of document.querySelectorAll<HTMLElement>('[data-scrolly]')) {
       },
       { rootMargin: '100% 0px' },
     );
-    io.observe(wrap);
+    io.observe(card);
     show = (p) => {
       const i = Math.round(p * (count - 1));
       if (i === current || !frames[i]?.complete) return;
@@ -130,24 +127,14 @@ for (const wrap of document.querySelectorAll<HTMLElement>('[data-scrolly]')) {
     reset = () => (last = -1);
   }
 
-  const progress = () => {
-    if (wrap.classList.contains('is-pinned')) {
-      // Spread over the stretch where the card is pinned.
-      const r = wrap.getBoundingClientRect();
-      const stickyTop = parseFloat(getComputedStyle(card).top) || 0;
-      return (stickyTop - r.top) / Math.max(1, r.height - card.offsetHeight);
-    }
-    // From when the picture's top is 90% down the screen until it reaches the top.
-    return (innerHeight * 0.9 - media.getBoundingClientRect().top) / (innerHeight * 0.9);
-  };
+  // From when the picture's top is 90% down the screen until it reaches the top.
+  const progress = () => (innerHeight * 0.9 - media.getBoundingClientRect().top) / (innerHeight * 0.9);
   let queued = false;
   const tick = () => {
     queued = false;
     if (!reduceMotion.matches) show(Math.min(1, Math.max(0, progress())));
   };
   const setMode = () => {
-    wrap.classList.toggle('is-pinned', pinQuery.matches && !reduceMotion.matches);
-    wrap.style.setProperty('--card-h', `${card.offsetHeight}px`);
     reset();
     tick();
   };
@@ -161,8 +148,6 @@ for (const wrap of document.querySelectorAll<HTMLElement>('[data-scrolly]')) {
     },
     { passive: true },
   );
-  new ResizeObserver(() => wrap.style.setProperty('--card-h', `${card.offsetHeight}px`)).observe(card);
-  pinQuery.addEventListener('change', setMode);
   reduceMotion.addEventListener('change', setMode);
   setMode();
 }

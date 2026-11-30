@@ -509,10 +509,7 @@ html[data-scene='webgl'] .scene {
   display: grid;
   gap: 24px;
 }
-.feature + .feature,
-.scrolly + .feature,
-.scrolly + .scrolly,
-.feature + .scrolly {
+.feature + .feature {
   margin-top: clamp(64px, 9vw, 112px);
 }
 .feature-media img,
@@ -607,15 +604,6 @@ html[data-scene='webgl'] .scene {
 .slide-note p:not(.slide-note-title) {
   margin-top: 0.25rem;
   color: var(--c-muted);
-}
-/* Scroll-driven capstone: the wrapper adds scroll room and the card stays pinned, centred,
-   while the images advance. Only switched on by the script (is-pinned). */
-.scrolly.is-pinned {
-  height: calc(var(--card-h, 480px) + var(--scroll-room, 160vh));
-}
-.scrolly.is-pinned > .feature {
-  position: sticky;
-  top: max(88px, calc(50vh - var(--card-h, 480px) / 2));
 }
 .feature-lede {
   max-width: 58ch;
