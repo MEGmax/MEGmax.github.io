@@ -104,6 +104,8 @@
         <div class="container">
           <h2 id="work-title">Selected work</h2>
 
+          <!-- On larger screens the capstone card pins while you scroll, stepping through its images. -->
+          <div class="scrolly" data-scrolly="capstone-slides">
           <article class="feature">
             <!-- Images from the design-fair poster. TODO(matthew): add the Sionna ray-traced map for a test
                  scene as another slide, next to the error map. -->
@@ -160,7 +162,6 @@
                   <p>Sionna makes the training maps, feature engineering builds the inputs, and the diffusion network outputs coverage maps. Next: more scenes, 500 diffusion steps and real city data.</p>
                 </div>
               </div>
-              <p class="slide-role">My part, on a team of four: the diffusion model, data loaders, tuning and inference scripts.</p>
               <p class="stack">Python · PyTorch · Sionna RT · Blender · Diffusion U-Net</p>
               <p class="links">
                 <a href="https://github.com/MEGmax/nn-propagation-model-for-urban-areas" target="_blank" rel="noopener"
@@ -174,8 +175,9 @@
               </p>
             </div>
           </article>
+          </div>
 
-          <article class="feature">
+          <article class="feature feature-flip">
             <div class="feature-media">
               <video
                 muted
@@ -194,9 +196,6 @@
               <p class="eyebrow">Sep&ndash;Dec 2025</p>
               <h3>MEARN: gamified task app</h3>
               <p class="feature-lede">A to-do app where your pet gets happier as you finish tasks. Share task groups with friends and watch their pets too.</p>
-              <ul>
-                <li>My part: the REST API, PostgreSQL schema, Jest-tested services and Docker setup.</li>
-              </ul>
               <p class="stack">Next.js · TypeScript · PostgreSQL · Docker · Jest</p>
               <!-- TODO(matthew): add the repo link, then uncomment:
               <p class="links">

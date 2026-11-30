@@ -96,6 +96,62 @@ for (const track of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   update();
 }
 
+// ---- Scroll-driven image carousel ----------------------------------------------------
+// Scrolling the page steps the carousel through its images. On large screens the card is
+// pinned (see .scrolly.is-pinned); on phones the images advance as the picture moves up the
+// screen. Off with reduced motion: the arrows still work.
+for (const wrap of document.querySelectorAll<HTMLElement>('[data-scrolly]')) {
+  const track = document.getElementById(wrap.dataset.scrolly ?? '');
+  const card = wrap.firstElementChild as HTMLElement | null;
+  if (!track || !card) continue;
+  const items = track.children.length;
+  const pinQuery = matchMedia('(min-width: 900px) and (min-height: 640px)');
+  let last = -1;
+  let queued = false;
+
+  const measure = () => wrap.style.setProperty('--card-h', `${card.offsetHeight}px`);
+  const progress = () => {
+    if (wrap.classList.contains('is-pinned')) {
+      // Spread the steps evenly over the stretch where the card is pinned.
+      const r = wrap.getBoundingClientRect();
+      const stickyTop = parseFloat(getComputedStyle(card).top) || 0;
+      return (stickyTop - r.top) / Math.max(1, r.height - card.offsetHeight);
+    }
+    // From when the picture's top is 90% down the screen until it reaches the top.
+    const top = track.getBoundingClientRect().top;
+    return (innerHeight * 0.9 - top) / (innerHeight * 0.9);
+  };
+  const tick = () => {
+    queued = false;
+    if (reduceMotion.matches) return;
+    const p = Math.min(1, Math.max(0, progress()));
+    const i = Math.min(items - 1, Math.floor(p * items));
+    if (i === last) return;
+    last = i;
+    track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+  };
+  const setMode = () => {
+    wrap.classList.toggle('is-pinned', pinQuery.matches && !reduceMotion.matches);
+    measure();
+    last = -1;
+    tick();
+  };
+  addEventListener(
+    'scroll',
+    () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(tick);
+      }
+    },
+    { passive: true },
+  );
+  new ResizeObserver(measure).observe(card);
+  pinQuery.addEventListener('change', setMode);
+  reduceMotion.addEventListener('change', setMode);
+  setMode();
+}
+
 // ---- Hero signal field ----------------------------------------------------------
 // The hero is plain HTML/CSS over a static image of the field, so it paints
 // immediately. Three.js and the shaders are a separate chunk, fetched once the
