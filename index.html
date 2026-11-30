@@ -100,6 +100,20 @@
           <h2 id="work-title">Selected work</h2>
 
           <article class="feature">
+            <!-- TODO(matthew): add the 4-panel comparison image at public/assets/img/project-capstone-compare.jpg
+                 (Blender scene → Sionna path loss → model path loss → error map), then swap it in for the
+                 <picture> below using this markup (set width/height to the image's real pixel size):
+            <picture class="feature-media">
+              <img
+                src="/assets/img/project-capstone-compare.jpg"
+                alt="One test scene in four panels: the 3D city block built in Blender, the path-loss map from Sionna ray tracing, the path-loss map predicted by our model, and the error between the two maps"
+                loading="lazy"
+                decoding="async"
+                width="WIDTH"
+                height="HEIGHT"
+              />
+            </picture>
+            -->
             <picture class="feature-media">
               <source type="image/avif" srcset="/assets/img/project-capstone-500.avif" />
               <source type="image/webp" srcset="/assets/img/project-capstone-500.webp" />
@@ -113,22 +127,35 @@
               />
             </picture>
             <div class="feature-body">
-              <p class="eyebrow">Capstone · 2025&ndash;26 · team of four</p>
+              <p class="eyebrow">Capstone (ECE496, U of T) · 2025&ndash;26 · team of four</p>
               <h3>Real-time radio coverage prediction</h3>
               <p class="feature-lede">
-                Before putting up a wireless transmitter, you need to know where its signal will reach. Simulating that
-                the usual way takes more than 30 minutes per map. Our team of four built a model that predicts the same
-                map in about 75 milliseconds.
+                Before putting up a wireless transmitter, you need to know where its signal will reach, which is usually
+                worked out with slow ray-tracing simulations. Our team of four, supervised by Prof. Costas Sarris, built a
+                model that generates the same path-loss map in about 30 seconds on a MacBook Air M4 with no GPU (an
+                expected ~1 second on a GPU). That met our goal of being at least 10&times; faster than ray tracing.
               </p>
               <ul>
-                <li>Over 20,000&times; faster than the standard simulation.</li>
+                <li>
+                  Trained on 46 city scenes and tested on 4 it had never seen, its maps were off by 6.09&nbsp;dB on average
+                  (mean absolute error), with a median error of 2.09&nbsp;dB.
+                </li>
                 <li>We made our own training data by generating 3D city blocks and simulating the signal across each one.</li>
+                <li>
+                  My role: I designed and built the time-conditioned U-Net diffusion model, the dataset loaders,
+                  hyperparameter tuning, and the inference and backtesting scripts.
+                </li>
               </ul>
-              <p class="stack">Python · PyTorch · Sionna · Blender · NumPy</p>
+              <p class="stack">Python · PyTorch · Sionna RT · Blender · NumPy · Diffusion U-Net</p>
               <p class="links">
                 <a href="https://github.com/MEGmax/nn-propagation-model-for-urban-areas" target="_blank" rel="noopener"
                   >Source on GitHub<span class="visually-hidden">: real-time radio coverage prediction</span></a
                 >
+                <!-- TODO(matthew): add the link to the capstone slides, then uncomment:
+                <a href="SLIDES_URL" target="_blank" rel="noopener"
+                  >Slides<span class="visually-hidden">: real-time radio coverage prediction</span></a
+                >
+                -->
               </p>
             </div>
           </article>
