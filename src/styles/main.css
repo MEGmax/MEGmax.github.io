@@ -781,44 +781,79 @@ html[data-scene='webgl'] .scene {
 }
 
 /* ---- About ----------------------------------------------------------------- */
-.about-grid {
-  display: grid;
-  gap: 40px;
-}
-.about-copy {
-  display: grid;
-  align-content: start;
-  gap: 1rem;
-  max-width: 60ch;
-}
-.about-copy h2 {
-  margin-bottom: 0.5rem;
-}
-.about-copy .lead {
+.about-lead {
+  max-width: 40ch;
+  font-family: var(--font-display);
   font-size: var(--step-1);
-  line-height: 1.45;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
-.about-copy p:not(.lead) {
-  color: var(--c-muted);
-}
-.facts {
+.creds {
   display: grid;
-  gap: 1.1rem;
-  align-self: end;
+  gap: 12px;
+  margin-top: clamp(28px, 4vw, 40px);
+  padding: 0;
+  list-style: none;
 }
-.facts dt {
+.cred {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 20px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+.cred-degree {
+  border-color: var(--c-accent);
+}
+.cred-kind {
+  color: var(--c-accent);
+  font-size: var(--step-sm);
+  font-weight: 700;
+}
+.cred-name {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.cred-meta {
+  color: var(--c-muted);
+  font-size: var(--step-sm);
+}
+.skills {
+  display: grid;
+  gap: 20px 40px;
+  margin-top: clamp(32px, 5vw, 48px);
+}
+.skills dt {
   font-family: var(--font-display);
   font-size: var(--step-sm);
   font-weight: 650;
 }
-.facts dd {
-  margin-top: 0.15rem;
-  color: var(--c-muted);
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.6rem;
+  padding: 0;
+  list-style: none;
 }
-@media (min-width: 900px) {
-  .about-grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 72px;
+.tags li {
+  padding: 4px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  color: var(--c-muted);
+  font-size: var(--step-sm);
+}
+@media (min-width: 768px) {
+  .creds {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -888,7 +923,3 @@ html[data-scene='webgl'] .scene {
   pointer-events: none;
 }
 
-.about-copy .lead strong {
-  font-weight: 700;
-  color: var(--c-ink);
-}

@@ -67,9 +67,9 @@
     <header class="nav" data-nav>
       <nav aria-label="Primary">
         <ul class="nav-links">
+          <li><a href="#about">About</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#about">About</a></li>
           <!-- TODO(matthew): résumé link. You removed the résumé from the site earlier and there's no
                public/resume.pdf in the repo. To bring it back, add the file there and uncomment.
                Check the phone bottom bar afterwards: a fifth item may need a shorter label.
@@ -96,6 +96,71 @@
             <li><a href="https://github.com/MEGmax" target="_blank" rel="noopener">GitHub @MEGmax</a></li>
             <li><a href="https://www.linkedin.com/in/mattgrech0" target="_blank" rel="noopener">LinkedIn</a></li>
           </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ About -->
+      <section id="about" class="section" tabindex="-1" aria-labelledby="about-title">
+        <div class="container">
+          <h2 id="about-title">About</h2>
+          <p class="about-lead">
+            I&rsquo;m a Computer Engineering student at the
+            <a href="https://www.ece.utoronto.ca/" target="_blank" rel="noopener">University of Toronto</a>, finishing in
+            June 2026. Since 2022 I&rsquo;ve built software at a bank, a nuclear-industry company, a startup and a
+            software company.
+          </p>
+
+          <ul class="creds" aria-label="Education">
+            <li class="cred cred-degree">
+              <span class="cred-kind">Degree</span>
+              <span class="cred-name">BASc, Computer Engineering</span>
+              <span class="cred-meta">University of Toronto · June 2026 · includes a 12-month PEY co-op</span>
+            </li>
+            <li class="cred">
+              <span class="cred-kind">Certificate</span>
+              <span class="cred-name">Engineering Business</span>
+            </li>
+            <li class="cred">
+              <span class="cred-kind">Certificate</span>
+              <span class="cred-name">Artificial Intelligence Engineering</span>
+            </li>
+          </ul>
+
+          <!-- The one place skills are listed. -->
+          <dl class="skills">
+            <div>
+              <dt>Languages</dt>
+              <dd>
+                <ul class="tags">
+                  <li>Python</li><li>C/C++</li><li>TypeScript/JavaScript</li><li>C#</li><li>Java</li><li>SQL</li><li>Ruby</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Frameworks</dt>
+              <dd>
+                <ul class="tags">
+                  <li>React</li><li>Next.js</li><li>Node.js</li><li>ASP.NET / .NET</li><li>Ruby on Rails</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Platforms</dt>
+              <dd>
+                <ul class="tags">
+                  <li>Power Apps</li><li>Power Automate</li><li>SharePoint</li><li>Azure</li><li>Git</li><li>GitHub Actions</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>ML / data</dt>
+              <dd>
+                <ul class="tags">
+                  <li>PyTorch</li><li>NumPy</li><li>Pandas</li><li>scikit-learn</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -363,40 +428,6 @@
               <p class="job-stat"><span class="job-num">2&times;</span> faster data preparation</p>
             </li>
           </ol>
-        </div>
-      </section>
-
-      <!-- ================================================================ About -->
-      <section id="about" class="section" tabindex="-1" aria-labelledby="about-title">
-        <div class="container about-grid">
-          <div class="about-copy">
-            <h2 id="about-title">About</h2>
-            <p class="lead">
-              Computer Engineering,
-              <a href="https://www.ece.utoronto.ca/" target="_blank" rel="noopener">University of Toronto</a>, June 2026
-              (BASc with a PEY co-op year). Certificates in <strong>Engineering Business</strong> and
-              <strong>Artificial Intelligence Engineering</strong>.
-            </p>
-          </div>
-          <!-- The one place skills are listed. -->
-          <dl class="facts">
-            <div>
-              <dt>Languages</dt>
-              <dd>Python, C/C++, TypeScript/JavaScript, C#, Java, SQL (T-SQL, PostgreSQL), Ruby</dd>
-            </div>
-            <div>
-              <dt>Frameworks</dt>
-              <dd>React, Next.js, Node.js, ASP.NET / .NET, Ruby on Rails</dd>
-            </div>
-            <div>
-              <dt>Platforms</dt>
-              <dd>Power Apps, Power Automate, SharePoint, Azure, Git, GitHub Actions</dd>
-            </div>
-            <div>
-              <dt>ML / data</dt>
-              <dd>PyTorch, NumPy, Pandas, scikit-learn</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
