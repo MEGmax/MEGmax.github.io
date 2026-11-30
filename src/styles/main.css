@@ -526,6 +526,17 @@ html[data-scene='webgl'] .scene {
     object-fit: cover;
   }
 }
+/* Stands in for a screenshot or demo that hasn't been added yet. */
+.media-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border: 1px dashed var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  color: var(--c-muted);
+  font-size: var(--step-sm);
+}
 .feature-lede {
   max-width: 58ch;
   margin-top: 0.75rem;
