@@ -177,57 +177,49 @@
           </article>
           </div>
 
-          <article class="feature feature-flip">
-            <div class="feature-media">
-              <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                poster="/assets/img/project-task-app-poster.webp"
+          <!-- Scrolling plays the demo (frames from the screen recording), pinned on larger screens. -->
+          <div class="scrolly" data-scrolly="scrub" style="--scroll-room: 200vh">
+          <article class="feature feature-flip feature-wide">
+            <div class="feature-media scrub" data-frames="/assets/media/mearn/" data-count="90" data-still="72">
+              <img
+                src="/assets/media/mearn/072.webp"
+                alt="MEARN demo: the landing page, a dashboard with your pet and your friends' pets, theme settings, then completing a task so the pet's happiness goes up"
+                loading="lazy"
+                decoding="async"
                 width="960"
                 height="540"
-                aria-label="MEARN demo: completing a task raises the completed count from 13 to 14 and the pet's happiness score from 9 to 9.3"
-              >
-                <source src="/assets/media/task-app-demo.mp4" type="video/mp4" />
-              </video>
+              />
             </div>
             <div class="feature-body">
               <p class="eyebrow">Sep&ndash;Dec 2025</p>
               <h3>MEARN: gamified task app</h3>
               <p class="feature-lede">A to-do app where your pet gets happier as you finish tasks. Share task groups with friends and watch their pets too.</p>
               <p class="stack">Next.js · TypeScript · PostgreSQL · Docker · Jest</p>
-              <!-- TODO(matthew): add the repo link, then uncomment:
               <p class="links">
-                <a href="REPO_URL" target="_blank" rel="noopener"
+                <a href="https://nextjs-boilerplate-tau-six-99.vercel.app/" target="_blank" rel="noopener"
+                  >Live site<span class="visually-hidden">: MEARN task app</span></a
+                >
+                <a href="https://github.com/Niraaj-Rajalingam/MEARN" target="_blank" rel="noopener"
                   >Source<span class="visually-hidden">: MEARN task app</span></a
                 >
               </p>
-              -->
             </div>
           </article>
+          </div>
 
-          <article class="feature">
-            <picture class="feature-media">
-              <source
-                type="image/avif"
-                srcset="/assets/img/project-kart-league-640.avif 640w, /assets/img/project-kart-league-1280.avif 1280w"
-                sizes="(min-width: 900px) 460px, calc(100vw - 32px)"
-              />
-              <source
-                type="image/webp"
-                srcset="/assets/img/project-kart-league-640.webp 640w, /assets/img/project-kart-league-1280.webp 1280w"
-                sizes="(min-width: 900px) 460px, calc(100vw - 32px)"
-              />
+          <!-- Scrolling plays the homepage race (frames captured from the live site). -->
+          <div class="scrolly" data-scrolly="scrub" style="--scroll-room: 120vh">
+          <article class="feature feature-wide">
+            <div class="feature-media scrub" data-frames="/assets/media/kart/" data-count="97" data-still="30">
               <img
-                src="/assets/img/project-kart-league.jpg"
-                alt="Kart Night League website: upcoming cup nights and season standings"
+                src="/assets/media/kart/030.webp"
+                alt="The league site's homepage: karts race across the National Kart League banner above the season's top three"
                 loading="lazy"
                 decoding="async"
-                width="1280"
-                height="800"
+                width="960"
+                height="396"
               />
-            </picture>
+            </div>
             <div class="feature-body">
               <p class="eyebrow">Side project · live</p>
               <h3>Kart Night League</h3>
@@ -243,6 +235,7 @@
               </p>
             </div>
           </article>
+          </div>
 
           <div class="more-head">
             <h3 id="more-title" class="minor-title">More projects</h3>
@@ -431,11 +424,6 @@
           <ul class="contact-links">
             <li><a href="https://www.linkedin.com/in/mattgrech0" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="https://github.com/MEGmax" target="_blank" rel="noopener">GitHub</a></li>
-            <li>
-              <a href="https://www.superprof.ca/uoft-computer-engineering-graduate-with-high-school-average-teaching-math-and-physics.html" target="_blank" rel="noopener"
-                >Tutoring on Superprof</a
-              >
-            </li>
             <!-- TODO(matthew): résumé link, see the note in the header nav. Uncomment once public/resume.pdf exists:
             <li><a href="/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
             -->

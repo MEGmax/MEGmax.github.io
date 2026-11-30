@@ -510,7 +510,9 @@ html[data-scene='webgl'] .scene {
   gap: 24px;
 }
 .feature + .feature,
-.scrolly + .feature {
+.scrolly + .feature,
+.scrolly + .scrolly,
+.feature + .scrolly {
   margin-top: clamp(64px, 9vw, 112px);
 }
 .feature-media img,
@@ -609,7 +611,7 @@ html[data-scene='webgl'] .scene {
 /* Scroll-driven capstone: the wrapper adds scroll room and the card stays pinned, centred,
    while the images advance. Only switched on by the script (is-pinned). */
 .scrolly.is-pinned {
-  height: calc(var(--card-h, 480px) + 160vh);
+  height: calc(var(--card-h, 480px) + var(--scroll-room, 160vh));
 }
 .scrolly.is-pinned > .feature {
   position: sticky;
@@ -630,6 +632,13 @@ html[data-scene='webgl'] .scene {
   }
   .feature-flip .feature-media {
     order: 2;
+  }
+  /* Demo cards: give the picture the wide column. */
+  .feature-wide {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .feature-wide.feature-flip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }
 

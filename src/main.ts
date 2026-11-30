@@ -27,34 +27,6 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
   });
 }
 
-// ---- Project demo videos -----------------------------------------------------------
-// Muted loops that play only while on screen, and load nothing until then. With reduced
-// motion they stay on the poster frame and get controls instead.
-const demos = [...document.querySelectorAll<HTMLVideoElement>('.feature-media video')];
-const onScreen = new Set<HTMLVideoElement>();
-function syncDemos() {
-  for (const v of demos) {
-    v.controls = reduceMotion.matches;
-    if (!reduceMotion.matches && onScreen.has(v)) v.play().catch(() => (v.controls = true));
-    else v.pause();
-  }
-}
-if (demos.length) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        const v = e.target as HTMLVideoElement;
-        if (e.isIntersecting) onScreen.add(v);
-        else onScreen.delete(v);
-      }
-      syncDemos();
-    },
-    { threshold: 0.25 },
-  );
-  demos.forEach((v) => io.observe(v));
-  reduceMotion.addEventListener('change', syncDemos);
-}
-
 // ---- Carousels ---------------------------------------------------------------------
 // Native horizontal scroll with snap. Arrow buttons scroll by one item; an optional counter
 // and set of notes (data-notes) follow whichever item is in view.
@@ -96,44 +68,87 @@ for (const track of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   update();
 }
 
-// ---- Scroll-driven image carousel ----------------------------------------------------
-// Scrolling the page steps the carousel through its images. On large screens the card is
-// pinned (see .scrolly.is-pinned); on phones the images advance as the picture moves up the
-// screen. Off with reduced motion: the arrows still work.
-for (const wrap of document.querySelectorAll<HTMLElement>('[data-scrolly]')) {
-  const track = document.getElementById(wrap.dataset.scrolly ?? '');
-  const card = wrap.firstElementChild as HTMLElement | null;
-  if (!track || !card) continue;
-  const items = track.children.length;
-  const pinQuery = matchMedia('(min-width: 900px) and (min-height: 640px)');
-  let last = -1;
-  let queued = false;
+// ---- Scroll-driven cards --------------------------------------------------------------
+// Scrolling the page drives a card: either steps a carousel through its images
+// (data-scrolly="<carousel id>") or plays a demo as a sequence of frames (data-scrolly="scrub").
+// On large screens the card is pinned (.scrolly.is-pinned); on phones it follows the picture
+// moving up the screen. Off with reduced motion: carousels keep their arrows, demos show a still.
+const pinQuery = matchMedia('(min-width: 900px) and (min-height: 640px)');
 
-  const measure = () => wrap.style.setProperty('--card-h', `${card.offsetHeight}px`);
+for (const wrap of document.querySelectorAll<HTMLElement>('[data-scrolly]')) {
+  const card = wrap.firstElementChild as HTMLElement | null;
+  const mode = wrap.dataset.scrolly ?? '';
+  const media = mode === 'scrub' ? card?.querySelector<HTMLElement>('[data-frames]') : document.getElementById(mode);
+  if (!card || !media) continue;
+
+  let show: (p: number) => void;
+  let reset = () => {};
+  if (mode === 'scrub') {
+    const img = media.querySelector('img')!;
+    const base = media.dataset.frames!;
+    const count = Number(media.dataset.count);
+    const still = Number(media.dataset.still ?? 0);
+    const url = (i: number) => `${base}${String(i).padStart(3, '0')}.webp`;
+    const frames: HTMLImageElement[] = [];
+    let current = still;
+    // Fetch the frames once the card is about a screen away.
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || frames.length || reduceMotion.matches) return;
+        io.disconnect();
+        for (let i = 0; i < count; i++) {
+          const f = new Image();
+          f.decoding = 'async';
+          f.src = url(i);
+          frames.push(f);
+        }
+      },
+      { rootMargin: '100% 0px' },
+    );
+    io.observe(wrap);
+    show = (p) => {
+      const i = Math.round(p * (count - 1));
+      if (i === current || !frames[i]?.complete) return;
+      current = i;
+      img.src = frames[i].src;
+    };
+    reset = () => {
+      if (reduceMotion.matches) {
+        current = still;
+        img.src = url(still);
+      }
+    };
+  } else {
+    const items = media.children.length;
+    let last = -1;
+    show = (p) => {
+      const i = Math.min(items - 1, Math.floor(p * items));
+      if (i === last) return;
+      last = i;
+      media.scrollTo({ left: i * media.clientWidth, behavior: 'smooth' });
+    };
+    reset = () => (last = -1);
+  }
+
   const progress = () => {
     if (wrap.classList.contains('is-pinned')) {
-      // Spread the steps evenly over the stretch where the card is pinned.
+      // Spread over the stretch where the card is pinned.
       const r = wrap.getBoundingClientRect();
       const stickyTop = parseFloat(getComputedStyle(card).top) || 0;
       return (stickyTop - r.top) / Math.max(1, r.height - card.offsetHeight);
     }
     // From when the picture's top is 90% down the screen until it reaches the top.
-    const top = track.getBoundingClientRect().top;
-    return (innerHeight * 0.9 - top) / (innerHeight * 0.9);
+    return (innerHeight * 0.9 - media.getBoundingClientRect().top) / (innerHeight * 0.9);
   };
+  let queued = false;
   const tick = () => {
     queued = false;
-    if (reduceMotion.matches) return;
-    const p = Math.min(1, Math.max(0, progress()));
-    const i = Math.min(items - 1, Math.floor(p * items));
-    if (i === last) return;
-    last = i;
-    track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    if (!reduceMotion.matches) show(Math.min(1, Math.max(0, progress())));
   };
   const setMode = () => {
     wrap.classList.toggle('is-pinned', pinQuery.matches && !reduceMotion.matches);
-    measure();
-    last = -1;
+    wrap.style.setProperty('--card-h', `${card.offsetHeight}px`);
+    reset();
     tick();
   };
   addEventListener(
@@ -146,7 +161,7 @@ for (const wrap of document.querySelectorAll<HTMLElement>('[data-scrolly]')) {
     },
     { passive: true },
   );
-  new ResizeObserver(measure).observe(card);
+  new ResizeObserver(() => wrap.style.setProperty('--card-h', `${card.offsetHeight}px`)).observe(card);
   pinQuery.addEventListener('change', setMode);
   reduceMotion.addEventListener('change', setMode);
   setMode();
