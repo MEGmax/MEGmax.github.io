@@ -554,10 +554,10 @@ html[data-scene='webgl'] .scene {
   border-radius: 0;
   background: transparent;
 }
-.slide:first-child {
+.slide-photo {
   background: var(--c-surface);
 }
-.feature-media .slide:first-child img {
+.feature-media .slide-photo img {
   object-fit: cover;
 }
 .gallery-nav {
@@ -774,21 +774,54 @@ html[data-scene='webgl'] .scene {
   }
 }
 
-/* A video played in Google Drive's own player. */
-.video-embed {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: #000;
-}
-.video-embed iframe {
+/* Looping preview that opens the full video in a new tab. */
+.demo-link {
+  position: relative;
   display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
+  border-radius: var(--radius);
+}
+.play-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  background: rgb(var(--c-bg-rgb) / 0.85);
+  color: var(--c-ink);
+  font-size: var(--step-sm);
+  font-weight: 700;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.play-icon {
+  width: 0;
+  height: 0;
+  border-block: 6px solid transparent;
+  border-left: 10px solid currentColor;
+}
+.demo-link:hover .play-badge,
+.demo-link:focus-visible .play-badge {
+  background: var(--c-accent);
+  color: var(--c-bg);
 }
 
 /* ---- About ----------------------------------------------------------------- */
+.about-intro {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 24px);
+}
+.avatar {
+  flex: none;
+  width: clamp(64px, 12vw, 96px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--c-accent);
+  object-fit: cover;
+}
 .about-lead {
   max-width: 40ch;
   font-family: var(--font-display);
@@ -858,7 +891,7 @@ html[data-scene='webgl'] .scene {
 }
 @media (min-width: 768px) {
   .creds {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .skills {
     grid-template-columns: repeat(2, minmax(0, 1fr));
